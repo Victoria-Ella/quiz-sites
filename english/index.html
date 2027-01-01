@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新视野大学英语 · Words / Expressions in use</title>
+<style>
+:root{
+  --ink:#24323d; --ink-2:#5b6c7a; --ink-3:#8b9aa6;
+  --green-950:#163548; --green-900:#1e4a63; --green-800:#28617f;
+  --green-700:#347b9e; --green-600:#4a95b8; --green-200:#cfe3ee; --green-100:#e7f3f9;
+  --paper:#f2f6f9; --card:#fbfdff;
+  --line:rgba(30,74,99,.15); --line-strong:rgba(30,74,99,.28);
+  --gold:#b5842f; --gold-soft:#f8efda; --red:#b8463e; --red-soft:#fbeae8;
+  --ok:#2a7d5b; --ok-soft:#e5f4ec;
+  --shadow:0 2px 10px rgba(22,53,72,.06),0 12px 32px rgba(22,53,72,.05);
+  --serif:'Songti SC','STSong','Noto Serif CJK SC','Source Han Serif SC',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(rgba(45,110,145,.04) 1px,transparent 1px);background-size:22px 22px;
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit}
+.app{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{width:44px;height:44px;border-radius:10px;background:var(--green-900);color:#f2f8fc;display:grid;place-items:center;font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:1px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.brand-title{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:1px;color:var(--green-950)}
+.brand-sub{font-size:12px;color:var(--ink-2);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;background:var(--green-100);color:var(--green-800);border:1px solid var(--green-200)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green-600)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:9px;font-size:14px;font-weight:600;transition:all .16s ease;white-space:nowrap}
+.btn-primary{background:var(--green-900);color:#f4f9fc;box-shadow:0 3px 10px rgba(30,74,99,.2)}
+.btn-primary:hover{background:var(--green-800);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--green-900);background:var(--card)}
+.btn-ghost:hover{background:var(--green-100)}
+.btn-sm{padding:7px 14px;font-size:13px}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#9c7024;transform:translateY(-1px)}
+
+.hero{background:linear-gradient(135deg,#163548,#347b9e 60%,#5aa9c9);color:#f2f8fc;border-radius:16px;padding:32px 36px;position:relative;overflow:hidden;margin-bottom:26px;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(242,248,252,.12);box-shadow:0 0 0 34px rgba(242,248,252,.04),0 0 0 68px rgba(242,248,252,.03)}
+.hero h1{font-family:var(--serif);font-size:28px;letter-spacing:2px;font-weight:700;position:relative;z-index:1}
+.hero p{color:rgba(242,248,252,.82);font-size:14px;margin-top:10px;position:relative;z-index:1;max-width:640px}
+.hero-stats{display:flex;gap:26px;margin-top:22px;position:relative;z-index:1;flex-wrap:wrap}
+.hero-stat b{font-family:var(--serif);font-size:24px;color:#ffe08a;display:block;line-height:1.2}
+.hero-stat span{font-size:12px;color:rgba(242,248,252,.72)}
+.section-label{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--green-950);letter-spacing:1px;margin:26px 0 14px;display:flex;align-items:center;gap:10px}
+.section-label::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--gold)}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mode-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:all .18s ease}
+.mode-card:hover{border-color:var(--green-600);transform:translateY(-2px)}
+.mode-card .num{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:2px}
+.mode-card h3{font-family:var(--serif);font-size:22px;color:var(--green-950);margin:6px 0 10px;letter-spacing:1px}
+.mode-card p{font-size:13.5px;color:var(--ink-2);margin-bottom:18px}
+.mode-features{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:22px;flex:1}
+.mode-features li{font-size:13px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.mode-features li::before{content:"✓";color:var(--green-700);font-weight:700;width:18px;height:18px;border-radius:50%;background:var(--green-100);display:grid;place-items:center;font-size:11px;flex:none}
+.mode-card .btn{width:100%}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.back-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.back-link{font-size:13.5px;color:var(--green-800);display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.back-link .arrow{font-size:17px;line-height:1}
+
+/* 块选择 */
+.block-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.block-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-align:left;transition:all .16s ease;box-shadow:0 1px 4px rgba(22,53,72,.04)}
+.block-card:hover{border-color:var(--green-600);transform:translateY(-2px);box-shadow:var(--shadow)}
+.block-card.done{border-color:var(--ok);background:linear-gradient(180deg,var(--card),var(--ok-soft))}
+.block-card .bc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.block-card h4{font-family:var(--serif);font-size:16px;color:var(--green-950);letter-spacing:.5px}
+.block-card .bc-kind{font-size:11px;font-weight:700;padding:3px 9px;border-radius:5px;background:var(--green-100);color:var(--green-800)}
+.block-card .bc-kind.expr{background:var(--gold-soft);color:#9a6f24}
+.block-card .bc-bank{font-size:12px;color:var(--ink-3);margin-top:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.block-card .bc-meta{font-size:12px;color:var(--ink-2);margin-top:8px;display:flex;align-items:center;justify-content:space-between}
+.bc-badge{font-size:11px;color:var(--ok);font-weight:600}
+
+/* 答题（一整块/一整套，单页连续呈现） */
+.exam-bar{position:sticky;top:0;z-index:30;background:rgba(242,246,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-strong);padding:12px 0;margin-bottom:20px}
+.exam-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.exam-title{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--green-950);letter-spacing:1px}
+.exam-meta{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--ink-2)}
+.exam-meta b{color:var(--green-800);font-size:15px}
+.exam-actions{display:flex;gap:8px}
+.bank-box{background:var(--green-100);border-left:3px solid var(--green-600);border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:20px}
+.bank-label{font-size:11px;font-weight:700;color:var(--green-800);letter-spacing:1px;margin-bottom:6px}
+.bank-words{display:flex;flex-wrap:wrap;gap:8px}
+.bank-word{font-size:13px;background:var(--card);border:1px solid var(--green-200);color:var(--ink);padding:3px 11px;border-radius:6px;font-weight:500}
+.q-item{padding:18px 22px;margin-bottom:12px}
+.q-item-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.q-num{font-weight:700;color:var(--green-900);font-size:14px}
+.q-tag{font-size:11px;color:var(--ink-3);background:var(--paper);border:1px solid var(--line);padding:2px 8px;border-radius:5px}
+.q-sentence{font-size:16px;line-height:2.2;color:var(--ink)}
+.q-sentence .blank-input{
+  display:inline-block;min-width:120px;width:auto;padding:4px 10px;margin:0 3px;
+  border:none;border-bottom:2px solid var(--green-600);border-radius:4px 4px 0 0;
+  background:var(--green-100);color:var(--green-950);font-size:15px;font-weight:600;
+  text-align:center;outline:none;transition:all .14s ease;
+}
+.q-sentence .blank-input:focus{background:#fff;border-bottom-color:var(--green-900);box-shadow:0 2px 0 var(--green-900)}
+.q-sentence .blank-input.filled{border-bottom-color:var(--green-800)}
+.q-item .q-status{font-size:12px;margin-top:8px;display:none}
+.q-item .q-status.show{display:block}
+
+/* 批改结果 */
+.result-head{padding:30px 34px;color:#f2f8fc;background:linear-gradient(130deg,#163548,#28617f);border-radius:14px;box-shadow:var(--shadow);margin-bottom:20px}
+.result-score-row{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.score-big{font-family:var(--serif);font-size:56px;line-height:1;color:#ffe08a;font-weight:700}
+.score-unit{font-size:15px;color:rgba(242,248,252,.72);margin-left:4px}
+.result-verdict{font-family:var(--serif);font-size:21px;letter-spacing:1px}
+.result-summary{font-size:13px;color:rgba(242,248,252,.72);margin-top:5px}
+.result-counters{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap}
+.rc b{display:block;font-family:var(--serif);font-size:22px;line-height:1.2}
+.rc span{font-size:12px;color:rgba(242,248,252,.7)}
+.rc.ok b{color:#8fd9b6}.rc.wrong b{color:#ffc0b8}.rc.blank b{color:#ffe08a}
+.review-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.filter-tabs{display:flex;gap:6px}
+.filter-tab{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--card)}
+.filter-tab.active{background:var(--green-900);color:#f4f9fc;border-color:var(--green-900)}
+.review-list{display:flex;flex-direction:column;gap:12px}
+.review-item{padding:18px 22px}
+.review-item-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.r-num{font-weight:700;color:var(--green-900);font-size:14px}
+.r-flag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:5px}
+.r-flag.ok{background:var(--ok-soft);color:var(--ok)}
+.r-flag.wrong{background:var(--red-soft);color:var(--red)}
+.r-flag.blank{background:var(--gold-soft);color:var(--gold)}
+.r-ans{margin-left:auto;font-size:13px;display:flex;gap:14px;flex-wrap:wrap;color:var(--ink-2)}
+.r-ans .ok{color:var(--ok);font-weight:700}.r-ans .bad{color:var(--red);font-weight:700}.r-ans .none{color:var(--ink-3)}
+.r-sentence{font-size:15px;line-height:2.1}
+.r-sentence .fill{font-weight:700;padding:1px 6px;border-radius:4px;margin:0 2px}
+.r-sentence .fill.ok{background:var(--ok-soft);color:var(--ok);border-bottom:2px solid var(--ok)}
+.r-sentence .fill.wrong{background:var(--red-soft);color:var(--red);border-bottom:2px solid var(--red)}
+.r-sentence .fill.blank{background:var(--gold-soft);color:var(--gold);border-bottom:2px solid var(--gold)}
+.result-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+/* 错题本 */
+.wrong-entry{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow);cursor:pointer;transition:all .16s ease;margin-bottom:26px}
+.wrong-entry:hover{border-color:var(--green-600);transform:translateY(-2px)}
+.wrong-entry .we-left{display:flex;align-items:center;gap:16px}
+.wrong-entry .we-icon{width:46px;height:46px;border-radius:12px;flex:none;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-size:22px;font-weight:700}
+.wrong-entry h4{font-family:var(--serif);font-size:17px;color:var(--green-950)}
+.wrong-entry p{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.wrong-entry .we-count{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--red)}
+.wrong-entry .we-count small{font-size:12px;color:var(--ink-3);font-family:var(--sans);font-weight:400}
+.wrong-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.wrong-actions{display:flex;gap:8px;flex-wrap:wrap}
+.wrong-item{padding:18px 22px}
+.wrong-item-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.wrong-item .w-times{font-size:11.5px;color:var(--red);background:var(--red-soft);padding:3px 9px;border-radius:5px;font-weight:600}
+.wrong-item .w-del{margin-left:auto;font-size:12px;color:var(--ink-3);border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+.wrong-item .w-del:hover{color:var(--red);border-color:var(--red)}
+.wrong-ans-line{font-size:13px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);display:flex;gap:16px;flex-wrap:wrap}
+.wrong-ans-line .ok{color:var(--ok);font-weight:700}.wrong-ans-line .bad{color:var(--red);font-weight:700}.wrong-ans-line .none{color:var(--ink-3)}
+
+.history-list{display:flex;flex-direction:column;gap:8px}
+.history-row{display:flex;align-items:center;gap:14px;padding:12px 16px;font-size:13px;flex-wrap:wrap}
+.history-row .h-title{font-weight:600;color:var(--green-950);min-width:170px}
+.history-row .h-meta{color:var(--ink-3)}
+.history-row .h-score{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--green-800);margin-left:auto}
+.empty{text-align:center;padding:30px;color:var(--ink-3);font-size:13.5px}
+
+.modal-mask{position:fixed;inset:0;background:rgba(22,53,72,.55);display:none;place-items:center;z-index:100;padding:20px}
+.modal-mask.show{display:grid}
+.modal{background:var(--card);border-radius:14px;padding:28px 30px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal h3{font-family:var(--serif);font-size:20px;color:var(--green-950);margin-bottom:10px}
+.modal p{font-size:14px;color:var(--ink-2);margin-bottom:20px}
+.modal p b{color:var(--red)}
+.modal-btns{display:flex;justify-content:flex-end;gap:10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--green-950);color:#f2f8fc;padding:10px 20px;border-radius:9px;font-size:13.5px;opacity:0;pointer-events:none;transition:all .22s;z-index:120;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.view{display:none}.view.active{display:block}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:15mm 14mm}
+  html,body{background:#fff!important;color:#111!important}
+  body>.app,body>.modal-mask,body>.toast,body>#printArea{display:none!important}
+  body.printing #printArea{display:block!important}
+  #printArea{color:#111;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+  #printArea .p-head{border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:18px}
+  #printArea .p-title{font-size:20px;font-weight:700}
+  #printArea .p-meta{font-size:12px;color:#555;margin-top:6px}
+  #printArea .p-item{border:1px solid #ddd;border-radius:6px;padding:10px 12px;margin-bottom:10px;break-inside:avoid;page-break-inside:avoid}
+  #printArea .p-qhead{font-size:11px;color:#666;margin-bottom:5px}
+  #printArea .p-sentence{font-size:14px;line-height:1.9}
+  #printArea .p-fill{font-weight:700;color:#0a6b3d;border-bottom:1px solid #0a6b3d}
+  #printArea .p-ans{font-size:12px;margin-top:6px;color:#333}
+}
+@media(max-width:760px){
+  .mode-grid{grid-template-columns:1fr}
+  .app{padding:0 14px 60px}
+  .hero{padding:24px 20px}.hero h1{font-size:23px}
+  .result-head{padding:24px 20px}.result-counters{margin-left:0;width:100%}
+  .score-big{font-size:48px}
+  .q-sentence .blank-input{min-width:95px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">英</div>
+      <div>
+        <div class="brand-title">新视野大学英语 · 词句填空</div>
+        <div class="brand-sub">Words in use / Expressions in use · 不限时 · 交卷统一批改</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="pill" style="cursor:pointer" onclick="goWrong()" title="打开错题本">错题本 <b id="navWrong" style="margin-left:2px">0</b></button>
+      <span class="pill"><span class="dot"></span><span id="totalPill">加载中</span></span>
+    </div>
+  </div>
+
+  <!-- 首页 -->
+  <div class="view active" id="view-home">
+    <div class="hero">
+      <h1>新视野大学英语 · 一刷一块</h1>
+      <p>按词库填空，一次练习一整块（9~10 题）而不是一道一道。支持顺着 12 块逐个过关，或随机抽「1 个 Words + 1 个 Expressions」组合演练，交卷后统一批改。</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b id="hTotal">—</b><span>填空题</span></div>
+        <div class="hero-stat"><b id="hBlocks">—</b><span>练习块</span></div>
+        <div class="hero-stat"><b>6</b><span>单元覆盖</span></div>
+        <div class="hero-stat"><b id="hRuns">0</b><span>累计完成套数</span></div>
+      </div>
+    </div>
+
+    <div class="section-label">选择刷题模式</div>
+    <div class="mode-grid">
+      <div class="mode-card">
+        <div class="num">MODE 01</div>
+        <h3>顺着做 · 一块一套</h3>
+        <p>按 Unit 1 → Unit 6 顺序，一块一块往下做，每块是一套 9~10 题。</p>
+        <ul class="mode-features">
+          <li>12 个练习块（Words / Expressions 各 6 块）</li>
+          <li>每块共享一个词库，填完一整块交卷批改</li>
+          <li>做完可一键进入下一块，进度自动记录</li>
+        </ul>
+        <button class="btn btn-primary" onclick="goBlocks()">选择练习块 →</button>
+      </div>
+      <div class="mode-card">
+        <div class="num">MODE 02</div>
+        <h3>随机一套 · 词句组合</h3>
+        <p>每次随机抽 1 个 Words in use + 1 个 Expressions in use，拼成一套约 19 题。</p>
+        <ul class="mode-features">
+          <li>固定「一词一句」两块组合，跨单元随机</li>
+          <li>不限次数，每次都是新组合</li>
+          <li>一次交卷统一批改，错题自动收录</li>
+        </ul>
+        <button class="btn btn-gold" onclick="startRandom()">生成一套随机题 →</button>
+      </div>
+    </div>
+
+    <div class="wrong-entry" onclick="goWrong()">
+      <div class="we-left">
+        <div class="we-icon">✕</div>
+        <div><h4>错题本</h4><p>交卷后答错、留空的题目自动收录，支持重看与导出 PDF</p></div>
+      </div>
+      <div class="we-right"><span class="we-count"><span id="hWrong">0</span> <small>道错题</small></span><span style="font-size:13px;font-weight:600;color:var(--green-800)">查看 →</span></div>
+    </div>
+
+    <div class="section-label">刷题记录</div>
+    <div class="panel" id="historyPanel"></div>
+  </div>
+
+  <!-- 块选择 -->
+  <div class="view" id="view-blocks">
+    <div class="back-row">
+      <button class="back-link" onclick="showView('home')"><span class="arrow">←</span> 返回首页</button>
+      <span class="pill"><span class="dot"></span>顺着做 · 一块一套</span>
+    </div>
+    <div class="section-label" style="margin-top:0">选择练习块（按顺序或任选）</div>
+    <div class="block-grid" id="blockGrid"></div>
+  </div>
+
+  <!-- 答题 -->
+  <div class="view" id="view-exam">
+    <div class="exam-bar">
+      <div class="exam-bar-inner">
+        <div class="exam-title" id="examTitle">练习中</div>
+        <div class="exam-meta">
+          <span>不限时</span>
+          <span>共 <b id="examTotal">0</b> 题 · 已填 <b id="filledCount">0</b></span>
+        </div>
+        <div class="exam-actions">
+          <button class="btn btn-ghost btn-sm" onclick="confirmExit()">退出</button>
+          <button class="btn btn-primary btn-sm" onclick="confirmSubmit()">交卷批改</button>
+        </div>
+      </div>
+    </div>
+    <div id="examBody"></div>
+  </div>
+
+  <!-- 成绩 -->
+  <div class="view" id="view-result">
+    <div class="back-row">
+      <button class="back-link" onclick="showView('home')"><span class="arrow">←</span> 返回首页</button>
+      <span class="pill"><span class="dot"></span>批改完成</span>
+    </div>
+    <div class="result-head">
+      <div class="result-score-row">
+        <div><span class="score-big" id="rScore">0</span><span class="score-unit">分</span></div>
+        <div>
+          <div class="result-verdict" id="rVerdict">继续加油</div>
+          <div class="result-summary" id="rSummary"></div>
+        </div>
+        <div class="result-counters">
+          <div class="rc ok"><b id="rOk">0</b><span>答对</span></div>
+          <div class="rc wrong"><b id="rWrong">0</b><span>答错</span></div>
+          <div class="rc blank"><b id="rBlank">0</b><span>未填</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="review-toolbar">
+      <div class="section-label" style="margin:0">逐题回顾</div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all" onclick="setFilter('all')">全部</button>
+        <button class="filter-tab" data-filter="wrong" onclick="setFilter('wrong')">错题</button>
+        <button class="filter-tab" data-filter="blank" onclick="setFilter('blank')">未填</button>
+      </div>
+    </div>
+    <div class="review-list" id="reviewList"></div>
+    <div class="result-actions">
+      <button class="btn btn-primary" id="nextBlockBtn" onclick="nextBlock()" style="display:none">下一块 →</button>
+      <button class="btn btn-gold" id="retryBtn" onclick="retry()">再来一套</button>
+      <button class="btn btn-ghost" onclick="showView('home')">返回首页</button>
+    </div>
+  </div>
+
+  <!-- 错题本 -->
+  <div class="view" id="view-wrong">
+    <div class="back-row">
+      <button class="back-link" onclick="showView('home')"><span class="arrow">←</span> 返回首页</button>
+      <span class="pill"><span class="dot"></span>错题本</span>
+    </div>
+    <div class="section-label" style="margin-top:0">我的错题本 <span id="wrongTotalLabel" style="font-size:13px;color:var(--ink-3);font-weight:400"></span></div>
+    <div class="wrong-toolbar">
+      <div></div>
+      <div class="wrong-actions">
+        <button class="btn btn-primary btn-sm" onclick="exportWrongPDF()">导出 PDF</button>
+        <button class="btn btn-ghost btn-sm" onclick="confirmClearWrong()">清空错题本</button>
+      </div>
+    </div>
+    <div class="review-list" id="wrongList"></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">确认</h3>
+    <p id="modalText"></p>
+    <div class="modal-btns">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary btn-sm" id="modalOk">确定</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+const BLOCKS = [{"unit":"Unit 1","section":"Words in use","bank":"available benefit comprehensive emerge explore inherit pose resource transmit yield","questions":[{"num":1,"stem":"They are planning to spend the money on something that will be of great __________ to everyone in the community.","answer":"benefit"},{"num":2,"stem":"The research is intended to __________ the relationship between the economy and education.","answer":"explore"},{"num":3,"stem":"It was about 30 seconds before Alex __________ from the water; we were quite scared.","answer":"emerged"},{"num":4,"stem":"There is no room for more furniture in our apartment – we’ve used up all the space __________.","answer":"available"},{"num":5,"stem":"There was widespread concern in the U.S. that the rising unemployment might __________ a threat to social stability.","answer":"pose"},{"num":6,"stem":"After a(n) __________ physical exam, my doctor said I was in good health except that my blood pressure was a little high.","answer":"comprehensive"},{"num":7,"stem":"It is well-known that China is a country with rich natural __________ and a very long history.","answer":"resources"},{"num":8,"stem":"Some people believe that the earth can __________ enough food to support at least twice its present population.","answer":"yield"},{"num":9,"stem":"From his grandfather, Jack has __________ a love of reading novels and writing poems.","answer":"inherited"},{"num":10,"stem":"The president’s speech has __________ the message that the university will do everything to help students prepare for the future.","answer":"transmitted"}],"id":"Unit1-W","kind":"Words","label":"Unit 1 · Words in use"},{"unit":"Unit 1","section":"Expressions in use","bank":"all at once get by in advance make the most of open the door to over time reap the benefits stand a chance of take pleasure in","questions":[{"num":1,"stem":"We can __________ with five computers at the moment, but we will need more when the new people arrive next month.","answer":"get by"},{"num":2,"stem":"Many passengers on the subway read books or listen to music to __________ their time on the way to work.","answer":"make the most of"},{"num":3,"stem":"In order to make sure he would be able to attend the meeting, I called him two weeks __________.","answer":"in advance"},{"num":4,"stem":"Experts say our company is amazing in that its sales have been increasing steadily __________.","answer":"over time"},{"num":5,"stem":"To __________ of physical exercise, you should exercise regularly, and for at least half an hour each time.","answer":"reap the benefits"},{"num":6,"stem":"They tried to talk __________, and I couldn’t hear anything they said.","answer":"all at once"},{"num":7,"stem":"We have been practicing for so long and so hard that our team should __________ winning the game.","answer":"stand a chance of"},{"num":8,"stem":"Hard work and good preparation will __________ many opportunities for you in the future.","answer":"open the door to"},{"num":9,"stem":"He __________ watching his daughter play the piano in front of his friends.","answer":"takes / took pleasure in"}],"id":"Unit1-E","kind":"Expressions","label":"Unit 1 · Expressions in use"},{"unit":"Unit 2","section":"Words in use","bank":"await curb donation dump efficiency embarrassment emotional historical polish stuff","questions":[{"num":1,"stem":"He loves the brightly-colored birds, and each spring he eagerly __________ their return.","answer":"awaits"},{"num":2,"stem":"Thanks to the __________ of the huge metro system in the city, transportation in Shanghai has never been this easy.","answer":"efficiency"},{"num":3,"stem":"If you want to assist animals, children, or people, go and make a(n) __________ or volunteer your time somewhere.","answer":"donation"},{"num":4,"stem":"Mary was a careful speaker; every word seemed to have been __________ before it was allowed to escape through her lips.","answer":"polished"},{"num":5,"stem":"When she heard it was snowing in the city she was going to, she __________ suitcase with sweaters and coats.","answer":"stuffed"},{"num":6,"stem":"During our stay in Xi’an, we visited many places of __________ interest, including the famous Terracotta Army ( 兵马俑 ).","answer":"historical"},{"num":7,"stem":"I became __________ and cried tears of joy at my sister’s wedding ceremony.","answer":"emotional"},{"num":8,"stem":"His face burnt with __________ when he discovered that he had neither his wallet nor his smartphone with him to pay for the meal he had ordered.","answer":"embarrassment"},{"num":9,"stem":"The company is looking for new ways to recycle industrial waste instead of just __________ it.","answer":"dumping"},{"num":10,"stem":"The new system, designed to __________ air pollution from factories, will be put to use soon.","answer":"curb"}],"id":"Unit2-W","kind":"Words","label":"Unit 2 · Words in use"},{"unit":"Unit 2","section":"Expressions in use","bank":"at a time free of keep ... back reverse oneself straighten up throw ... away with open arms","questions":[{"num":1,"stem":"When you do one thing __________, the quality of your work will improve.","answer":"at a time"},{"num":2,"stem":"Margaret had strongly objected to our program before, but last week she __________.","answer":"reversed herself"},{"num":3,"stem":"I have never really had any problems with change. On the contrary, I welcome change __________.","answer":"with open arms"},{"num":4,"stem":"The little boy walked three blocks holding something he wanted to __________ until he found a public garbage can.","answer":"throw away"},{"num":5,"stem":"Megan and John realized that their house was too messy for a new baby, so they decided to __________ their house before the baby was born.","answer":"straighten up"},{"num":6,"stem":"Jennifer couldn’t __________ her tears when she was told her grandmother had survived the operation.","answer":"keep back"},{"num":7,"stem":"We want to give all children a world __________ violence and full of love and safety.","answer":"free of"}],"id":"Unit2-E","kind":"Expressions","label":"Unit 2 · Expressions in use"},{"unit":"Unit 3","section":"Words in use","bank":"breed commercial deserve humble miracle peer soar tend transform vigor","questions":[{"num":1,"stem":"The soldiers __________ our special thanks for their efforts to rescue people in the flood.","answer":"deserve"},{"num":2,"stem":"We __________ to get very cold winters and quite cool summers in this part of the country.","answer":"tend / tended"},{"num":3,"stem":"It is a __________ that the firefighters saved everyone in the building from the huge fire.","answer":"miracle"},{"num":4,"stem":"Temperatures in this city have __________ to above 38°C in recent weeks.","answer":"soared"},{"num":5,"stem":"He used to worry about making mistakes in front of his __________, but he has learned to be very confident.","answer":"peers"},{"num":6,"stem":"People are beginning to realize that to __________ nature at will is the biggest mistake that man has ever made.","answer":"transform"},{"num":7,"stem":"To our delight, after the surgery, he went back to his work with renewed __________.","answer":"vigor"},{"num":8,"stem":"At this time of year, the birds return to this small island to __________.","answer":"breed"},{"num":9,"stem":"She has achieved great success in her career, but she is very __________ about it.","answer":"humble"},{"num":10,"stem":"Due to all the employees’ effort, the __________ future of the company looks very bright.","answer":"commercial"}],"id":"Unit3-W","kind":"Words","label":"Unit 3 · Words in use"},{"unit":"Unit 3","section":"Expressions in use","bank":"as well as at first keep on lie down lift … out of name … after speak for itself talk of turn one’s attention to work on","questions":[{"num":1,"stem":"Last year the city __________ the high school __________ the hero who sacrificed his life to save other people.","answer":"named … after"},{"num":2,"stem":"__________, I thought he was joking, but then I realized that he was very serious.","answer":"At first"},{"num":3,"stem":"Young people play an essential part in the worldwide effort to __________ people __________ poverty for good.","answer":"lift … out of"},{"num":4,"stem":"The professor has been __________ an article about how to learn a foreign language more effectively.","answer":"working on"},{"num":5,"stem":"We should move away from traditional energy sources, and begin to __________ cleaner forms of energy.","answer":"turn our attention to"},{"num":6,"stem":"It was the first time she __________ how she became an architect rather than a lawyer in front of so many people.","answer":"had talked of"},{"num":7,"stem":"John is very talented. He is a famous musician __________ a productive writer.","answer":"as well as"},{"num":8,"stem":"If you like table tennis and __________ practicing it, you will become very good at it.","answer":"keep on"},{"num":9,"stem":"Richard was very tired, so he __________ on his bed and fell asleep immediately.","answer":"lay down"},{"num":10,"stem":"I don’t need to say more about how effective this new method can be. The results __________.","answer":"speak for themselves"}],"id":"Unit3-E","kind":"Expressions","label":"Unit 3 · Expressions in use"},{"unit":"Unit 4","section":"Words in use","bank":"access apparent compromise contact extent generate responsible significant survive","questions":[{"num":1,"stem":"You are __________ for your own life. You can’t keep blaming someone else for your mistakes or failures.","answer":"responsible"},{"num":2,"stem":"The best way to deal with problems at home is to talk things out calmly and honestly to try to reach a(n) __________.","answer":"compromise"},{"num":3,"stem":"The researchers are carrying out a full study to understand to what __________ the weather has been affected by human activities.","answer":"extent"},{"num":4,"stem":"People should not hesitate to __________ the police if they notice anyone acting suspiciously.","answer":"contact"},{"num":5,"stem":"Denise enjoyed being surrounded by family. It was __________ to everyone that family was her greatest treasure.","answer":"apparent"},{"num":6,"stem":"Many Chinese airlines are providing air-ground Internet connectivity service, which means that passengers aboard can have __________ to the Internet during the flight.","answer":"access"},{"num":7,"stem":"Since __________ the car accident, Daniel has become a more careful and responsible driver.","answer":"surviving / having survived"},{"num":8,"stem":"As a very popular director, her latest movie has __________ a lot of excitement among her fans.","answer":"generated"},{"num":9,"stem":"Although it is not clear at the moment, this new policy may have a(n) __________ impact on all of us.","answer":"significant"}],"id":"Unit4-W","kind":"Words","label":"Unit 4 · Words in use"},{"unit":"Unit 4","section":"Expressions in use","bank":"as for be headed for contribute to cut sb. off from fly into a rage go along in particular interfere with no doubt thanks to","questions":[{"num":1,"stem":"My parents do not object to my taking a part-time job, but they remind me not to let it __________ my schoolwork.","answer":"interfere with"},{"num":2,"stem":"For the local basketball team, the situation __________ quite well until about the midpoint of the season.","answer":"went along"},{"num":3,"stem":"Papermaking, printing, gunpowder, and the compass – the four great inventions of ancient China – greatly __________ world civilization.","answer":"contributed to"},{"num":4,"stem":"__________ the fearless efforts of firefighters, the fire was put out before it could spread in the neighborhood.","answer":"Thanks to"},{"num":5,"stem":"There is __________ that we are influenced by our parents and those around us throughout our childhood.","answer":"no doubt"},{"num":6,"stem":"With four years’ training, he hopes to share traditional Chinese gongfu with more people, young people __________.","answer":"in particular"},{"num":7,"stem":"Becky is doing very well as a fresher in college; __________ her twin sister Carol, she needs more time to adjust to the new environment.","answer":"as for"},{"num":8,"stem":"Being the youngest child in the family, Jason often __________ whenever his request was denied by his parents.","answer":"flew into a rage"},{"num":9,"stem":"You will __________ trouble if you don’t get those brakes fixed.","answer":"be headed for"},{"num":10,"stem":"Once upon a time, a group of people lived in the deep forest and were completely __________ the rest of the world.","answer":"cut off from"}],"id":"Unit4-E","kind":"Expressions","label":"Unit 4 · Expressions in use"},{"unit":"Unit 5","section":"Words in use","bank":"dedication derive economic hesitation integrate prompt reform relevant revolutionary withdraw","questions":[{"num":1,"stem":"It is his own experience in fighting cancer that has __________ him to help others who are in the same situation.","answer":"prompted"},{"num":2,"stem":"In the new Five-Year Plan, China will continue to deepen __________ and opening up.","answer":"reform"},{"num":3,"stem":"A vast number of nurses and doctors threw themselves into the battle against the disease without __________.","answer":"hesitation"},{"num":4,"stem":"We are all grateful to you. Without your unselfish __________ we could not have achieved this today.","answer":"dedication"},{"num":5,"stem":"Many new business ideas are either inspired by everyday life events or __________ from our own work experience.","answer":"derived"},{"num":6,"stem":"Zhu Xi was a prominent thinker of the Song Dynasty, who __________ Buddhist (佛学的) and Daoist (道学的) ideas into Confucianism.","answer":"integrated"},{"num":7,"stem":"Students are not allowed to __________ from courses they have signed up for without permission from their department.","answer":"withdraw"},{"num":8,"stem":"The gross domestic product (GDP) is an indicator (指标) which tracks the __________ health of a country.","answer":"economic"},{"num":9,"stem":"You must double check to make sure that you’ve collected all the __________ materials.","answer":"relevant"},{"num":10,"stem":"Driverless cars are presented as a(n) __________ technological advance that can make transport more efficient.","answer":"revolutionary"}],"id":"Unit5-W","kind":"Words","label":"Unit 5 · Words in use"},{"unit":"Unit 5","section":"Expressions in use","bank":"blaze a trail break through except for in the spotlight note … down out of put … aside report for duty think of turn … down","questions":[{"num":1,"stem":"Gaver’s pioneering study __________ for school library research at a time when school libraries were in their infancy ( 初 创期 ).","answer":"blazed a trail"},{"num":2,"stem":"She __________ the glass ceiling as the first woman to reach the senior management level in the company.","answer":"has broken / broke through"},{"num":3,"stem":"Both sides need to __________ their differences and continue the peace talks.","answer":"put aside"},{"num":4,"stem":"Since I was going to drive home after dinner, I __________ my friends’ invitation to drink with them.","answer":"turned down"},{"num":5,"stem":"Just as Dr. Martin was about to have dinner with his family, he received a call from his hospital requesting him to __________ immediately.","answer":"report for duty"},{"num":6,"stem":"The community library is open all year round __________ a week during the Chinese New Year.","answer":"except for"},{"num":7,"stem":"Solar energy is __________ once again as a clean energy source amid concerns about global warming.","answer":"in the spotlight"},{"num":8,"stem":"The photo makes me __________ the holiday I spent with my family last year.","answer":"think of"},{"num":9,"stem":"If you __________ your thoughts regularly, you can look back later in life and see how you have changed or improved.","answer":"note down"},{"num":10,"stem":"I chose computer science as my major purely __________ my interest in the subject.","answer":"out of"}],"id":"Unit5-E","kind":"Expressions","label":"Unit 5 · Expressions in use"},{"unit":"Unit 6","section":"Words in use","bank":"amateur assemble brilliant concerned contest contract react sponsor substantial","questions":[{"num":1,"stem":"According to the terms of your __________, you must give a notice three months in advance if you intend to leave this company.","answer":"contract"},{"num":2,"stem":"The university has decided to hold a talent __________ since many students love singing, dancing, and acting.","answer":"contest"},{"num":3,"stem":"The local government has been providing __________ support to them, without which they couldn’t have been so successful.","answer":"substantial"},{"num":4,"stem":"Our school soccer team is __________ by a local company, so the players all wear clothing printed with the name of the company.","answer":"sponsored"},{"num":5,"stem":"Whether __________ or professional, Chinese people love table tennis, and Chinese players have won most of the world championships.","answer":"amateur"},{"num":6,"stem":"Shops try to meet the DIY (do-it-yourself) fashion by offering consumers parts and hardware which they can __________ at home.","answer":"assemble"},{"num":7,"stem":"I wonder how she will __________ to the news if I tell her she is going to get a raise.","answer":"react"},{"num":8,"stem":"No matter where you are, your parents will always be the ones who are the most __________ about you.","answer":"concerned"},{"num":9,"stem":"Journey to the West, a classic Chinese novel written by Wu Cheng’en, is a(n) __________ book, and is one of my all-time favorites.","answer":"brilliant"}],"id":"Unit6-W","kind":"Words","label":"Unit 6 · Words in use"},{"unit":"Unit 6","section":"Expressions in use","bank":"fall ill give away in attendance leave … behind might as well regardless of to this day up to","questions":[{"num":1,"stem":"The Chinese swimmer was __________ at the beginning of the women’s 100-meter freestyle final, but she didn’t give up and finally took the lead.","answer":"left behind"},{"num":2,"stem":"Mr. Adams told us he was going to __________ 10 percent of his salary to charity every month.","answer":"give away"},{"num":3,"stem":"The National Stadium, also famously known as the Bird’s Nest, can hold __________ 91,000 spectators ( 观众 ).","answer":"up to"},{"num":4,"stem":"If he is determined to do something, he will do it __________ what other people say.","answer":"regardless of"},{"num":5,"stem":"If you are not going to take this project seriously, we __________ ask someone else to join us.","answer":"might as well"},{"num":6,"stem":"A good health-care system ensures that people do not need to spend too much money when they __________.","answer":"fall ill"},{"num":7,"stem":"Thousands of people were __________ at yesterday’s concert by a popular band, which caused great excitement.","answer":"in attendance"},{"num":8,"stem":"They got to know each other in their 20s and __________, they are still in close touch.","answer":"to this day"}],"id":"Unit6-E","kind":"Expressions","label":"Unit 6 · Expressions in use"}];
+const LS_HISTORY='engl_wordexp_history_v1', LS_WRONG='engl_wordexp_wrong_v1', LS_PROGRESS='engl_wordexp_progress_v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { const r=a.slice(); for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; };
+
+let state = { view:'home', mode:null, title:'', parts:[], answers:{}, result:null, filter:'all', lastBlockIdx:-1 };
+
+// ===== 判分：归一化 + 词形宽松匹配 =====
+function normTxt(s){
+  return String(s||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9'\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+function stem(w){
+  // 一致词干化：去屈折后缀 + 统一去词尾不发音 e
+  w = normTxt(w).replace(/'s$/,'');
+  if(w.length<=3) return w;
+  if(/(ies)$/.test(w)) w = w.slice(0,-3)+'y';
+  else if(/(sses|shes|ches|xes|zes)$/.test(w)) w = w.slice(0,-2);
+  else if(/(es)$/.test(w) && /e$/.test(w.slice(0,-1))) w = w.slice(0,-1);
+  else if(/(es)$/.test(w)) w = w.slice(0,-2);
+  else if(/(s)$/.test(w) && !/(ss)$/.test(w)) w = w.slice(0,-1);
+  else if(/(ied)$/.test(w)) w = w.slice(0,-3)+'y';
+  else if(/(ed)$/.test(w)){ const b=w.slice(0,-2); w = /([bcdfghjklmnpqrstvwxz])\1$/.test(b) ? b.slice(0,-1) : b; }
+  else if(/(ing)$/.test(w)){ const b=w.slice(0,-3); w = /([bcdfghjklmnpqrstvwxz])\1$/.test(b) ? b.slice(0,-1) : b; }
+  if(w.length>3 && /e$/.test(w) && !/[aeiou]ee$/.test(w)) w = w.slice(0,-1);
+  return w;
+}
+const IRREG = {
+  'took':'take','taken':'take','broke':'break','broken':'break','went':'go','gone':'go',
+  'said':'say','made':'make','had':'have','was':'be','were':'be','been':'be','did':'do',
+  'began':'begin','begun':'begin','gave':'give','given':'give','reversed':'reverse'
+};
+function toStem(w){ const n=normTxt(w); return stem(IRREG[n] || n); }
+function answerVariants(ans){
+  // 按 / 拆多答案；把 … / ... 视为词序里的分隔（词组中间插入成分）
+  const out=[];
+  ans.split('/').forEach(part=>{
+    let p = part.replace(/…|\.\.\./g,' ').trim();
+    p = p.replace(/\s+/g,' ');
+    const n = normTxt(p);
+    if(n) out.push(n);
+    // 同时生成「词干序列」版本，允许词形变化
+    const st = n.split(' ').map(toStem).join(' ');
+    if(st && !out.includes(st)) out.push(st);
+  });
+  return out;
+}
+function checkAnswer(userFills, answer){
+  // userFills: 各空输入字符串数组；answer: 标准答案字符串
+  const user = normTxt(userFills.join(' '));
+  if(!user) return 'blank';
+  const userSt = user.split(' ').map(toStem).join(' ');
+  for(const v of answerVariants(answer)){
+    if(v === user) return 'ok';
+    // 词干版对比（v 本身已是词干序列或其归一形式）
+    if(v.split(' ').map(toStem).join(' ') === userSt) return 'ok';
+  }
+  return 'wrong';
+}
+// 题干按 __________ 拆成片段与空位索引
+function splitSentence(stem){
+  const parts = stem.split(/_{4,}/);
+  return { parts, blanks: parts.length - 1 };
+}
+function blankKey(pid, qi, bi){ return `${pid}::${qi}::${bi}`; }
+function getFills(item, qi, nBlanks){
+  const arr=[];
+  for(let bi=0; bi<nBlanks; bi++) arr.push(state.answers[blankKey(item.pid, qi, bi)]||'');
+  return arr;
+}
+
+function showView(v){
+  state.view=v;
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  $('view-'+v).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+  if(v==='home') renderHome();
+  if(v==='blocks') renderBlocks();
+  if(v==='wrong') renderWrong();
+}
+function toast(msg){ const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),2200); }
+function openModal(title,text,onOk,okText){
+  $('modalTitle').textContent=title;$('modalText').innerHTML=text;$('modalOk').textContent=okText||'确定';
+  $('modalOk').onclick=()=>{closeModal();onOk();};$('modal').classList.add('show');
+}
+function closeModal(){ $('modal').classList.remove('show'); }
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});
+function getHistory(){try{return JSON.parse(localStorage.getItem(LS_HISTORY)||'[]');}catch(e){return [];}}
+function saveHistory(h){try{localStorage.setItem(LS_HISTORY,JSON.stringify(h.slice(0,40)));}catch(e){}}
+function getWrong(){try{return JSON.parse(localStorage.getItem(LS_WRONG)||'{}');}catch(e){return {};}}
+function saveWrong(w){try{localStorage.setItem(LS_WRONG,JSON.stringify(w));}catch(e){}}
+function wrongCount(){return Object.keys(getWrong()).length;}
+function getDone(){try{return JSON.parse(localStorage.getItem('engl_wordexp_done_v1')||'[]');}catch(e){return [];}}
+function markDone(pid){const d=getDone();if(!d.includes(pid)){d.push(pid);try{localStorage.setItem('engl_wordexp_done_v1',JSON.stringify(d));}catch(e){}}}
+function saveProgress(){try{localStorage.setItem(LS_PROGRESS,JSON.stringify({mode:state.mode,title:state.title,parts:state.parts,answers:state.answers,lastBlockIdx:state.lastBlockIdx}));}catch(e){}}
+function loadProgress(){try{return JSON.parse(localStorage.getItem(LS_PROGRESS)||'null');}catch(e){return null;}}
+function clearProgress(){try{localStorage.removeItem(LS_PROGRESS);}catch(e){}}
+
+function renderHome(){
+  const total = BLOCKS.reduce((s,b)=>s+b.questions.length,0);
+  $('hTotal').textContent=total; $('hBlocks').textContent=BLOCKS.length;
+  $('hRuns').textContent=getHistory().length;
+  $('hWrong').textContent=wrongCount(); $('navWrong').textContent=wrongCount();
+  $('totalPill').textContent=`${total} 题 · ${BLOCKS.length} 块 · 6 单元`;
+  const h=getHistory();
+  $('historyPanel').innerHTML = h.length
+    ? '<div class="history-list">'+h.slice(0,8).map(r=>`<div class="history-row"><span class="h-title">${esc(r.title)}</span><span class="h-meta">${r.correct}/${r.total} 题 · ${r.date}</span><span class="h-score">${r.score} 分</span></div>`).join('')+'</div>'
+    : '<div class="empty">还没有刷题记录，选一个模式开始吧。</div>';
+}
+function goBlocks(){ showView('blocks'); }
+function renderBlocks(){
+  const done=getDone();
+  $('blockGrid').innerHTML = BLOCKS.map((b,i)=>{
+    const isDone=done.includes(b.id);
+    return `<button class="block-card ${isDone?'done':''}" onclick="startBlock(${i})">
+      <div class="bc-head"><h4>${esc(b.label)}</h4><span class="bc-kind ${b.kind==='Expressions'?'expr':''}">${b.kind}</span></div>
+      <div class="bc-bank" title="${esc(b.bank)}">词库：${esc(b.bank)}</div>
+      <div class="bc-meta"><span>${b.questions.length} 题 · 一块一套</span>${isDone?'<span class="bc-badge">✓ 做过</span>':''}</div>
+    </button>`;
+  }).join('');
+}
+function startBlock(i){
+  const b=BLOCKS[i];
+  const pid='block-'+b.id;
+  beginExam('block', b.label, [{pid, label:b.label, kind:b.kind, bank:b.bank, questions:b.questions}], {blockIdx:i});
+}
+function startRandom(){
+  const words = shuffle(BLOCKS.filter(b=>b.kind==='Words'));
+  const exprs = shuffle(BLOCKS.filter(b=>b.kind==='Expressions'));
+  const picked = [words[0], exprs[0]];
+  const parts = shuffle(picked.map(b=>({pid:'rand-'+b.id, label:b.label, kind:b.kind, bank:b.bank, questions:b.questions})));
+  beginExam('random', '随机一套 · Words + Expressions', parts, {});
+}
+function beginExam(mode,title,parts,config){
+  state.mode=mode;state.title=title;state.parts=parts;state.answers={};state.result=null;state.lastConfig=config;
+  $('examTitle').textContent=title;
+  saveProgress();
+  showView('exam');
+  renderExam();
+}
+function resumeProgress(){
+  const p=loadProgress();
+  if(!p||!p.parts||!p.parts.length) return false;
+  state.mode=p.mode;state.title=p.title;state.parts=p.parts;state.answers=p.answers||{};state.lastConfig={};state.result=null;
+  $('examTitle').textContent=state.title;
+  showView('exam');renderExam();
+  return true;
+}
+function allQuestions(){
+  const arr=[];
+  state.parts.forEach(part=>part.questions.forEach((q,qi)=>arr.push({part,q,qi})));
+  return arr;
+}
+function filledCount(){
+  let n=0;
+  allQuestions().forEach(({part,qi})=>{
+    const nb=splitSentence(part.questions[qi].stem).blanks;
+    if(getFills(part,qi,nb).some(x=>x.trim())) n++;
+  });
+  return n;
+}
+function renderExam(){
+  let html='';
+  state.parts.forEach(part=>{
+    html+=`<div class="panel bank-box">
+      <div class="bank-label">${esc(part.label)} · 词库（Bank）</div>
+      <div class="bank-words"><span class="bank-word" style="white-space:pre-wrap;line-height:1.9">${esc(part.bank)}</span></div>
+    </div>`;
+    part.questions.forEach((q,qi)=>{
+      const {parts,blanks}=splitSentence(q.stem);
+      let sentence='';
+      parts.forEach((seg,si)=>{
+        sentence += esc(seg);
+        if(si<blanks){
+          const key=blankKey(part.pid,qi,si);
+          const val=state.answers[key]||'';
+          sentence += `<input class="blank-input ${val?'filled':''}" type="text" autocomplete="off" spellcheck="false" data-key="${esc(key)}" value="${esc(val)}" oninput="onType(this)" placeholder="填 ${si+1}">`;
+        }
+      });
+      html+=`<div class="panel q-item" data-qkey="${esc(part.pid)}::${qi}">
+        <div class="q-item-head"><span class="q-num">${qi+1}.</span><span class="q-tag">${part.kind==='Words'?'Words in use':'Expressions in use'}</span></div>
+        <div class="q-sentence">${sentence}</div>
+      </div>`;
+    });
+  });
+  $('examBody').innerHTML=html;
+  updateFilled();
+}
+function onType(el){
+  el.classList.toggle('filled',!!el.value.trim());
+  state.answers[el.dataset.key]=el.value;
+  saveProgress();
+  updateFilled();
+}
+function updateFilled(){
+  const total=allQuestions().length;
+  $('examTotal').textContent=total;
+  $('filledCount').textContent=filledCount();
+}
+function confirmSubmit(){
+  const total=allQuestions().length, filled=filledCount(), blank=total-filled;
+  const text = blank>0 ? `还有 <b>${blank} 道题未填完</b>，未填将按错题计。交卷后统一批改，确定交卷吗？` : '全部题目已填完，交卷后统一批改，确定交卷吗？';
+  openModal('确认交卷',text,submitExam,'交卷批改');
+}
+function confirmExit(){
+  openModal('退出本次练习','当前进度会自动保存，下次进入可继续作答。确定退出吗？',()=>{saveProgress();showView('home');},'退出');
+}
+function submitExam(){
+  let ok=0,wrong=0,blank=0;
+  const details=allQuestions().map(({part,q,qi},idx)=>{
+    const nb=splitSentence(q.stem).blanks;
+    const fills=getFills(part,qi,nb);
+    const res=checkAnswer(fills,q.answer);
+    if(res==='ok')ok++;else if(res==='blank')blank++;else wrong++;
+    return {index:idx,part,q,qi,fills,status:res};
+  });
+  const total=details.length;
+  const score=total?+(ok/total*100).toFixed(1):0;
+  state.result={details,ok,wrong,blank,total,score};
+  const now=new Date();
+  const date=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const hist=getHistory();
+  hist.unshift({title:state.title,total,correct:ok,score,date});
+  saveHistory(hist);
+  // 收集错题：key = part.pid::qi
+  const w=getWrong();let added=0;
+  details.forEach(d=>{
+    const key=d.part.pid+'::'+d.qi;
+    if(d.status==='ok') delete w[key];
+    else{
+      if(!w[key])added++;
+      w[key]={count:(w[key]?.count||0)+1, lastFills:d.fills, label:d.part.label, bank:d.part.bank, stem:d.q.stem, answer:d.q.answer, ts:Date.now()};
+    }
+  });
+  saveWrong(w);
+  if(state.mode==='block' && state.lastConfig.blockIdx!==undefined) markDone(BLOCKS[state.lastConfig.blockIdx].id);
+  $('navWrong').textContent=wrongCount();
+  clearProgress();
+  renderResult();
+  showView('result');
+  if(added>0) setTimeout(()=>toast(`本次新增 ${added} 道错题，已收入错题本`),300);
+}
+function renderResult(){
+  const r=state.result;
+  $('rScore').textContent=r.score;
+  $('rVerdict').textContent=r.score>=90?'优秀，稳了！':r.score>=75?'不错，再巩固下错题':r.score>=60?'及格线附近，重点补错题':'继续加油，多刷几遍';
+  $('rSummary').textContent=`${state.title} · 共 ${r.total} 题 · 不限时`;
+  $('rOk').textContent=r.ok;$('rWrong').textContent=r.wrong;$('rBlank').textContent=r.blank;
+  const isBlock=state.mode==='block';
+  const hasNext=isBlock && state.lastConfig.blockIdx!==undefined && state.lastConfig.blockIdx < BLOCKS.length-1;
+  $('nextBlockBtn').style.display=hasNext?'inline-flex':'none';
+  $('retryBtn').textContent=isBlock?'再刷这一块':'换一套随机题';
+  state.filter='all';
+  document.querySelectorAll('.filter-tab').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));
+  renderReview();
+}
+function setFilter(f){
+  state.filter=f;
+  document.querySelectorAll('.filter-tab').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));
+  renderReview();
+}
+function highlightSentence(stem, fills, status){
+  const {parts,blanks}=splitSentence(stem);
+  let out='';
+  parts.forEach((seg,si)=>{
+    out+=esc(seg);
+    if(si<blanks){
+      const val=(fills[si]||'').trim();
+      const cls = status==='ok'?'ok':(status==='blank'?'blank':'wrong');
+      out+=`<span class="fill ${cls}">${val?esc(val):'（未填）'}</span>`;
+    }
+  });
+  return out;
+}
+function renderReview(){
+  const r=state.result;
+  const list=r.details.filter(d=>state.filter==='all'||(state.filter==='wrong'&&d.status==='wrong')||(state.filter==='blank'&&d.status==='blank'));
+  if(!list.length){$('reviewList').innerHTML='<div class="empty panel">该筛选下没有题目。</div>';return;}
+  $('reviewList').innerHTML=list.map(d=>{
+    const flag=d.status==='ok'?'ok':(d.status==='blank'?'blank':'wrong');
+    const flagText=d.status==='ok'?'答对':(d.status==='blank'?'未填':'答错');
+    return `<div class="panel review-item">
+      <div class="review-item-head">
+        <span class="r-num">第 ${d.index+1} 题</span>
+        <span class="q-tag">${esc(d.part.label)}</span>
+        <span class="r-flag ${flag}">${flagText}</span>
+        <span class="r-ans"><span>正确答案：<span class="ok">${esc(d.q.answer)}</span></span></span>
+      </div>
+      <div class="r-sentence">${highlightSentence(d.q.stem,d.fills,d.status)}</div>
+    </div>`;
+  }).join('');
+}
+function nextBlock(){ startBlock(state.lastConfig.blockIdx+1); }
+function retry(){ if(state.mode==='random') startRandom(); else startBlock(state.lastConfig.blockIdx); }
+
+// ===== 错题本 =====
+function goWrong(){ showView('wrong'); }
+function renderWrong(){
+  const w=getWrong();
+  const items=Object.keys(w).map(k=>w[k]).filter(x=>x&&x.stem);
+  $('wrongTotalLabel').textContent=`（共 ${items.length} 题）`;
+  $('hWrong').textContent=items.length;$('navWrong').textContent=items.length;
+  if(!items.length){$('wrongList').innerHTML='<div class="empty panel">错题本还是空的，交卷后答错或未填的题目会自动收进来。</div>';return;}
+  items.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  $('wrongList').innerHTML=items.map((x,i)=>{
+    const ans=x.answer, key=Object.keys(w).find(k=>w[k]===x);
+    return `<div class="panel wrong-item">
+      <div class="wrong-item-head">
+        <span class="q-tag">${esc(x.label)}</span>
+        <span class="w-times">错 ${x.count||1} 次</span>
+        <button class="w-del" onclick="removeWrong('${esc(key)}')">移除</button>
+      </div>
+      <div class="r-sentence">${highlightSentence(x.stem,x.lastFills,'wrong')}</div>
+      <div class="wrong-ans-line"><span>正确答案：<span class="ok">${esc(ans)}</span></span><span>上次填入：<span class="bad">${esc((x.lastFills||[]).join(' ') || '未填')}</span></span></div>
+    </div>`;
+  }).join('');
+}
+function removeWrong(key){ const w=getWrong();delete w[key];saveWrong(w);renderWrong();toast('已移出错题本'); }
+function confirmClearWrong(){
+  const n=wrongCount();if(!n){toast('错题本已经是空的');return;}
+  openModal('清空错题本',`确定要清空全部 <b>${n} 道错题</b>吗？此操作不可恢复。`,()=>{saveWrong({});renderWrong();toast('错题本已清空');},'清空');
+}
+function exportWrongPDF(){
+  const w=getWrong();const items=Object.keys(w).map(k=>w[k]).filter(x=>x&&x.stem);
+  if(!items.length){toast('错题本为空，暂无可导出的内容');return;}
+  items.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const now=new Date();
+  const date=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  let h=`<div class="p-head"><div class="p-title">错题本 · 新视野大学英语 Words / Expressions in use</div><div class="p-meta">共 ${items.length} 题 · 导出日期 ${date} · 正确答案已标绿</div></div>`;
+  items.forEach((x,i)=>{
+    const {parts,blanks}=splitSentence(x.stem);
+    let sent='';parts.forEach((seg,si)=>{sent+=esc(seg);if(si<blanks){const v=(x.lastFills||[])[si]||'';sent+=`<span class="p-fill">${esc(v||'___')}</span>`;}});
+    h+=`<div class="p-item"><div class="p-qhead">第 ${i+1} 题 · ${esc(x.label)}</div><div class="p-sentence">${sent}</div><div class="p-ans">正确答案：${esc(x.answer)}　｜　上次填入：${esc((x.lastFills||[]).join(' ')||'未填')}</div></div>`;
+  });
+  $('printArea').innerHTML=h;
+  document.body.classList.add('printing');
+  setTimeout(()=>{if(typeof window.print==='function')window.print();},50);
+}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('printing');});
+
+// 启动
+if(!resumeProgress()) renderHome();
+$('navWrong').textContent=wrongCount();
+</script>
+</body>
+</html>

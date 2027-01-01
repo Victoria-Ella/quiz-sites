@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思政 · 刷题训练</title>
+<style>
+:root{
+  --ink:#2c3b2e;
+  --ink-2:#5f7360;
+  --ink-3:#93a794;
+  --green-950:#3d6b47;
+  --green-900:#4e8459;
+  --green-800:#629c6e;
+  --green-700:#7ab586;
+  --green-600:#97cca1;
+  --green-200:#d5ebd8;
+  --green-100:#ebf7ed;
+  --paper:#f3f8f1;
+  --card:#fbfdf9;
+  --line:rgba(78,132,89,.16);
+  --line-strong:rgba(78,132,89,.30);
+  --gold:#c39a3e;
+  --gold-soft:#f8f1dc;
+  --red:#c25b52;
+  --red-soft:#fbeae7;
+  --ok:#3d8b5b;
+  --ok-soft:#e5f4ea;
+  --shadow:0 2px 10px rgba(61,107,71,.07),0 12px 32px rgba(61,107,71,.06);
+  background-image:radial-gradient(rgba(100,160,110,.05) 1px,transparent 1px);
+  --serif:'Songti SC','STSong','Noto Serif CJK SC','Source Han Serif SC',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  background-image:radial-gradient(rgba(200,110,145,.055) 1px,transparent 1px);
+  background-size:22px 22px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.app{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+
+/* 顶栏 */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0 18px;border-bottom:1px solid var(--line);
+  margin-bottom:28px;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--green-900);color:#fff6f0;
+  display:grid;place-items:center;
+  font-family:var(--serif);font-size:22px;font-weight:700;
+  letter-spacing:1px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);
+}
+.brand-title{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:2px;color:var(--green-950)}
+.brand-sub{font-size:12px;color:var(--ink-2);letter-spacing:.5px;margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:999px;font-size:12px;
+  background:var(--green-100);color:var(--green-800);border:1px solid var(--green-200);
+}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green-600)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 20px;border-radius:9px;font-size:14px;font-weight:600;
+  transition:all .16s ease;white-space:nowrap;
+}
+.btn-primary{background:var(--green-900);color:#fff8f2;box-shadow:0 3px 10px rgba(120,70,90,.22)}
+.btn-primary:hover{background:var(--green-800);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--green-900);background:var(--card)}
+.btn-ghost:hover{background:var(--green-100)}
+.btn-sm{padding:7px 14px;font-size:13px}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#8e6620;transform:translateY(-1px)}
+
+/* 首页 */
+.hero{
+  background:linear-gradient(135deg,#4e8459 0%,#7ab586 55%,#b6d98a 100%);
+  color:#fff7f2;border-radius:16px;padding:34px 38px;
+  position:relative;overflow:hidden;margin-bottom:26px;
+  box-shadow:var(--shadow);
+}
+.hero::after{
+  content:"";position:absolute;right:-60px;top:-60px;
+  width:260px;height:260px;border-radius:50%;
+  border:1px solid rgba(255,247,242,.16);
+  box-shadow:0 0 0 34px rgba(255,247,242,.05),0 0 0 68px rgba(255,247,242,.04);
+}
+.hero h1{font-family:var(--serif);font-size:30px;letter-spacing:3px;font-weight:700;position:relative;z-index:1}
+.hero p{color:rgba(255,255,255,.80);font-size:14px;margin-top:10px;position:relative;z-index:1;max-width:620px}
+.hero-stats{display:flex;gap:26px;margin-top:22px;position:relative;z-index:1;flex-wrap:wrap}
+.hero-stat b{font-family:var(--serif);font-size:24px;color:#ffe08a;display:block;line-height:1.2}
+.hero-stat span{font-size:12px;color:rgba(255,247,242,.72)}
+
+.section-label{
+  font-family:var(--serif);font-size:16px;font-weight:700;color:var(--green-900);
+  letter-spacing:1px;margin:26px 0 14px;display:flex;align-items:center;gap:10px;
+}
+.section-label::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--gold)}
+
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mode-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:26px 26px 24px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;transition:all .18s ease;position:relative;overflow:hidden;
+}
+.mode-card:hover{border-color:var(--green-600);transform:translateY(-2px)}
+.mode-card .num{
+  font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:2px;
+}
+.mode-card h3{font-family:var(--serif);font-size:22px;color:var(--green-950);margin:6px 0 10px;letter-spacing:1px}
+.mode-card p{font-size:13.5px;color:var(--ink-2);margin-bottom:18px}
+.mode-features{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:22px;flex:1}
+.mode-features li{font-size:13px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.mode-features li::before{
+  content:"✓";color:var(--green-700);font-weight:700;
+  width:18px;height:18px;border-radius:50%;background:var(--green-100);
+  display:grid;place-items:center;font-size:11px;flex:none;
+}
+.mode-card .btn{width:100%}
+
+/* 通用卡片/面板 */
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);
+}
+.back-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.back-link{font-size:13.5px;color:var(--green-800);display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.back-link:hover{color:var(--green-600)}
+.back-link .arrow{font-size:17px;line-height:1}
+
+/* 章节选择 */
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.chapter-card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:18px 18px 16px;text-align:left;transition:all .16s ease;box-shadow:0 1px 4px rgba(140,59,94,.05);
+}
+.chapter-card:hover{border-color:var(--green-600);transform:translateY(-2px);box-shadow:var(--shadow)}
+.chapter-card.all{
+  grid-column:1/-1;background:linear-gradient(120deg,#5a9666,#a8d38a);
+  color:#fff7f2;border-color:transparent;
+}
+.chapter-card .ch-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.chapter-card h4{font-family:var(--serif);font-size:17px;letter-spacing:1px}
+.chapter-card .ch-count{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.chapter-card.all .ch-count{color:rgba(255,247,242,.8)}
+.chapter-card .ch-types{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.mini-tag{font-size:11px;padding:2px 7px;border-radius:5px;background:var(--green-100);color:var(--green-800)}
+.chapter-card.all .mini-tag{background:rgba(255,255,255,.2);color:#fff7f2}
+
+/* 答题页 */
+.exam-bar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(253,246,240,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line-strong);
+  padding:12px 0;margin-bottom:20px;
+}
+.exam-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.exam-title{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--green-950);letter-spacing:1px}
+.exam-meta{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--ink-2)}
+.exam-meta b{color:var(--green-800);font-size:15px}
+.exam-actions{display:flex;gap:8px}
+.progress-track{height:4px;background:var(--green-200);border-radius:99px;margin-top:10px;overflow:hidden}
+.progress-fill{height:100%;background:var(--green-700);border-radius:99px;transition:width .25s ease}
+
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:20px;align-items:start}
+.question-card{padding:28px 30px}
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.q-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.type-badge{
+  font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;
+  background:var(--green-900);color:#fff7f2;letter-spacing:.5px;
+}
+.type-badge.t-multi{background:#c98a3a}
+.type-badge.t-k{background:#b05a7a}
+.type-badge.t-shared{background:#c98a3a}
+.type-badge.t-multiq{background:#c26f7a}
+.ch-badge{font-size:12px;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);padding:3px 9px;border-radius:6px}
+.q-index{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.q-index b{color:var(--green-800);font-size:16px}
+
+.material{
+  background:var(--green-100);border-left:3px solid var(--green-600);
+  border-radius:0 8px 8px 0;padding:12px 15px;margin-bottom:18px;
+  font-size:13.5px;color:var(--ink-2);line-height:1.7;
+}
+.material-label{font-size:11px;font-weight:700;color:var(--green-800);letter-spacing:1px;margin-bottom:4px}
+.material-text.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.material-toggle{font-size:12px;color:var(--green-700);font-weight:600;margin-top:6px;text-decoration:underline}
+.q-stem{font-size:16.5px;line-height:1.8;font-weight:500;color:var(--ink);margin-bottom:20px}
+.q-hint{font-size:12px;color:var(--gold);margin:-12px 0 16px;display:flex;align-items:center;gap:5px}
+
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:13px 16px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);
+  cursor:pointer;transition:all .14s ease;user-select:none;
+}
+.opt:hover{border-color:var(--green-600);background:var(--green-100)}
+.opt.selected{border-color:var(--green-700);background:var(--green-100);box-shadow:inset 0 0 0 1px var(--green-700)}
+.opt-key{
+  width:26px;height:26px;border-radius:50%;flex:none;
+  border:1.5px solid var(--line-strong);color:var(--ink-2);
+  display:grid;place-items:center;font-size:13px;font-weight:700;
+  transition:all .14s ease;margin-top:1px;
+}
+.opt.multi .opt-key{border-radius:7px}
+.opt.selected .opt-key{background:var(--green-800);border-color:var(--green-800);color:#fff7f2}
+.opt-text{font-size:14.5px;line-height:1.6;color:var(--ink);flex:1;padding-top:1px}
+
+.q-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.q-nav .left,.q-nav .right{display:flex;gap:8px}
+
+/* 答题卡 */
+.sheet{position:sticky;top:96px;padding:18px}
+.sheet h4{font-family:var(--serif);font-size:15px;color:var(--green-950);letter-spacing:1px;margin-bottom:4px}
+.sheet-sub{font-size:12px;color:var(--ink-3);margin-bottom:14px}
+.sheet-groups{display:flex;flex-direction:column;gap:12px;max-height:56vh;overflow:auto;padding-right:4px}
+.sheet-group-title{font-size:11px;font-weight:700;color:var(--ink-2);margin-bottom:6px;display:flex;justify-content:space-between}
+.sheet-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sheet-num{
+  height:30px;border-radius:6px;font-size:12px;font-weight:600;
+  border:1px solid var(--line-strong);color:var(--ink-2);background:var(--card);
+  display:grid;place-items:center;transition:all .12s ease;font-variant-numeric:tabular-nums;
+}
+.sheet-num:hover{border-color:var(--green-700)}
+.sheet-num.answered{background:var(--green-800);border-color:var(--green-800);color:#fff7f2}
+.sheet-num.current{box-shadow:0 0 0 2px var(--gold);border-color:var(--gold)}
+.sheet-legend{display:flex;gap:12px;font-size:11px;color:var(--ink-3);margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.sheet-legend span{display:inline-flex;align-items:center;gap:5px}
+.legend-box{width:12px;height:12px;border-radius:3px;border:1px solid var(--line-strong)}
+.legend-box.done{background:var(--green-800);border-color:var(--green-800)}
+.legend-box.cur{border:2px solid var(--gold)}
+
+/* 成绩页 */
+.result-head{padding:32px 34px;color:#fff7f2;background:linear-gradient(130deg,#3d6b47,#7ab586);border-radius:14px;box-shadow:var(--shadow);margin-bottom:20px}
+.result-score-row{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.score-big{font-family:var(--serif);font-size:60px;line-height:1;color:#ffe08a;font-weight:700}
+.score-unit{font-size:15px;color:rgba(255,247,242,.76);margin-left:4px}
+.result-verdict{font-family:var(--serif);font-size:22px;letter-spacing:1px}
+.result-summary{font-size:13px;color:rgba(255,247,242,.76);margin-top:5px}
+.result-counters{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
+.rc b{display:block;font-family:var(--serif);font-size:24px;line-height:1.2}
+.rc span{font-size:12px;color:rgba(255,247,242,.74)}
+.rc.ok b{color:#8fd9b6}.rc.wrong b{color:#ffc0b8}.rc.blank b{color:#ffe08a}
+
+.type-stats{padding:20px 24px;margin-bottom:20px}
+.type-stats h4{font-family:var(--serif);font-size:15px;color:var(--green-950);margin-bottom:14px;letter-spacing:1px}
+.ts-row{display:grid;grid-template-columns:88px 1fr 92px;align-items:center;gap:12px;margin-bottom:9px;font-size:13px}
+.ts-bar{height:8px;background:var(--green-100);border-radius:99px;overflow:hidden}
+.ts-bar i{display:block;height:100%;background:var(--green-700);border-radius:99px}
+.ts-val{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+.review-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.filter-tabs{display:flex;gap:6px}
+.filter-tab{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--card)}
+.filter-tab.active{background:var(--green-900);color:#fff7f2;border-color:var(--green-900)}
+.review-list{display:flex;flex-direction:column;gap:12px}
+.review-item{padding:20px 24px}
+.review-item-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.r-num{font-weight:700;color:var(--green-900);font-size:14px}
+.r-flag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:5px}
+.r-flag.ok{background:var(--ok-soft);color:var(--ok)}
+.r-flag.wrong{background:var(--red-soft);color:var(--red)}
+.r-flag.blank{background:var(--gold-soft);color:var(--gold)}
+.r-ans{font-size:13px;margin-left:auto;color:var(--ink-2);display:flex;gap:14px;flex-wrap:wrap}
+.r-ans b{font-weight:700}
+.r-ans .mine-ok{color:var(--ok)}.r-ans .mine-bad{color:var(--red)}.r-ans .correct{color:var(--green-800)}
+.review-item .q-stem{font-size:15px;margin-bottom:12px}
+.review-opts{display:flex;flex-direction:column;gap:6px}
+.r-opt{padding:8px 12px;border-radius:7px;font-size:13.5px;border:1px solid var(--line);color:var(--ink-2);display:flex;gap:10px;align-items:baseline}
+.r-opt .k{font-weight:700;width:18px;flex:none}
+.r-opt.is-correct{background:var(--ok-soft);border-color:rgba(77,154,114,.35);color:var(--ok);font-weight:600}
+.r-opt.is-picked-wrong{background:var(--red-soft);border-color:rgba(201,79,91,.35);color:var(--red)}
+.result-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+/* 历史记录 */
+.history-list{display:flex;flex-direction:column;gap:8px}
+.history-row{display:flex;align-items:center;gap:14px;padding:12px 16px;font-size:13px;flex-wrap:wrap}
+.history-row .h-title{font-weight:600;color:var(--green-950);min-width:160px}
+.history-row .h-score{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--green-800);margin-left:auto}
+.history-row .h-meta{color:var(--ink-3)}
+.empty{text-align:center;padding:30px;color:var(--ink-3);font-size:13.5px}
+
+/* 弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(90,38,60,.5);display:none;place-items:center;z-index:100;padding:20px}
+.modal-mask.show{display:grid}
+.modal{background:var(--card);border-radius:14px;padding:28px 30px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal h3{font-family:var(--serif);font-size:20px;color:var(--green-950);margin-bottom:10px}
+.modal p{font-size:14px;color:var(--ink-2);margin-bottom:20px}
+.modal p b{color:var(--red)}
+.modal-btns{display:flex;justify-content:flex-end;gap:10px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#3d6b47;color:#fff7f2;padding:10px 20px;border-radius:9px;font-size:13.5px;opacity:0;pointer-events:none;transition:all .22s;z-index:120;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.view{display:none}
+.view.active{display:block}
+
+@media(max-width:900px){
+  .exam-layout{grid-template-columns:1fr}
+  .sheet{position:static}
+  .sheet-groups{max-height:220px}
+  .mode-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .app{padding:0 14px 60px}
+  .topbar{padding:16px 0}
+  .hero{padding:24px 22px}.hero h1{font-size:24px}
+  .question-card{padding:20px 18px}
+  .exam-meta{font-size:12px}
+  .result-head{padding:24px 20px}
+  .result-counters{margin-left:0;width:100%}
+  .score-big{font-size:48px}
+}
+
+/* ===== 错题本 ===== */
+.wrong-entry{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px 24px;box-shadow:var(--shadow);cursor:pointer;
+  transition:all .16s ease;margin-bottom:26px;
+}
+.wrong-entry:hover{border-color:var(--green-600);transform:translateY(-2px)}
+.wrong-entry .we-left{display:flex;align-items:center;gap:16px}
+.wrong-entry .we-icon{
+  width:46px;height:46px;border-radius:12px;flex:none;
+  background:var(--red-soft);color:var(--red);
+  display:grid;place-items:center;font-size:22px;font-weight:700;
+}
+.wrong-entry h4{font-family:var(--serif);font-size:17px;color:var(--green-950);letter-spacing:1px}
+.wrong-entry p{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.wrong-entry .we-right{display:flex;align-items:center;gap:12px}
+.wrong-entry .we-count{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--red)}
+.wrong-entry .we-count small{font-size:12px;color:var(--ink-3);font-family:var(--sans);font-weight:400}
+.wrong-entry .we-go{font-size:13px;font-weight:600;color:var(--green-800)}
+
+.wrong-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.wrong-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wrong-select{
+  padding:7px 12px;border-radius:8px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink);font-size:13px;font-family:inherit;cursor:pointer;
+}
+.wrong-actions{display:flex;gap:8px;flex-wrap:wrap}
+.wrong-item{padding:20px 24px}
+.wrong-item-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.wrong-item .w-times{font-size:11.5px;color:var(--red);background:var(--red-soft);padding:3px 9px;border-radius:5px;font-weight:600}
+.wrong-item .w-del{margin-left:auto;font-size:12px;color:var(--ink-3);border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+.wrong-item .w-del:hover{color:var(--red);border-color:var(--red)}
+.wrong-item .q-stem{font-size:15px;margin-bottom:10px}
+.wrong-ans-line{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.wrong-ans-line b{font-weight:700}
+.wrong-ans-line .correct{color:var(--ok)}
+.wrong-ans-line .mine-bad{color:var(--red)}
+.wrong-ans-line .mine-none{color:var(--ink-3)}
+
+/* ===== 打印 / 导出PDF ===== */
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:15mm 14mm}
+  html,body{background:#fff!important;color:#111!important}
+  body>.app,body>.modal-mask,body>.toast,body>#printArea{display:none!important}
+  body.printing #printArea{display:block!important}
+  #printArea{color:#111;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+  #printArea .p-head{border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:18px}
+  #printArea .p-title{font-size:20px;font-weight:700;letter-spacing:1px}
+  #printArea .p-meta{font-size:12px;color:#555;margin-top:6px}
+  #printArea .p-item{border:1px solid #ddd;border-radius:6px;padding:12px 14px;margin-bottom:12px;break-inside:avoid;page-break-inside:avoid}
+  #printArea .p-qhead{font-size:11px;color:#666;margin-bottom:6px}
+  #printArea .p-stem{font-size:14px;font-weight:600;line-height:1.6;margin-bottom:8px}
+  #printArea .p-material{font-size:12px;color:#444;background:#f7f7f7;padding:8px 10px;border-radius:4px;margin-bottom:8px;white-space:pre-wrap}
+  #printArea .p-opt{font-size:12.5px;line-height:1.7;padding-left:4px}
+  #printArea .p-opt.correct{font-weight:700;color:#0a6b3d}
+  #printArea .p-ans{font-size:12px;margin-top:8px;padding-top:6px;border-top:1px dashed #ccc}
+  #printArea .p-ans .ok{color:#0a6b3d;font-weight:700}
+  #printArea .p-ans .bad{color:#b03030;font-weight:700}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">思</div>
+      <div>
+        <div class="brand-title">思政 · 刷题训练</div>
+        <div class="brand-sub" id="brandSub">不限时 · 无限次 · 交卷统一批改</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="pill" style="cursor:pointer" onclick="goWrong()" title="打开错题本">错题本 <b id="navWrong" style="margin-left:2px">0</b></button>
+      <span class="pill"><span class="dot"></span><span id="totalPill">题库加载中</span></span>
+    </div>
+  </div>
+
+  <!-- 首页 -->
+  <div class="view active" id="view-home">
+    <div class="hero">
+      <h1>备战思政 · 随时开练</h1>
+      <p>覆盖全部6章与2类题型，不限时、不限次。按章逐个击破，或用随机模拟卷全真演练，交卷后一次性批改并逐题复盘。</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b id="hTotal">—</b><span>有效题目</span></div>
+        <div class="hero-stat"><b id="hChapters">—</b><span>章覆盖</span></div>
+        <div class="hero-stat"><b id="hTypes">—</b><span>题型全覆盖</span></div>
+        <div class="hero-stat"><b id="hRuns">0</b><span>累计刷题次数</span></div>
+      </div>
+    </div>
+
+    <div class="section-label">选择刷题模式</div>
+    <div class="mode-grid">
+      <div class="mode-card">
+        <div class="num">MODE 01</div>
+        <h3>按章刷题</h3>
+        <p>跟着课程进度，选一个章练一个章，也可一次刷完全部章。</p>
+        <ul class="mode-features">
+          <li>6 个章任意选，每章题量清晰可见</li>
+          <li>按章顺序排列，适合课后巩固与考前逐个过</li>
+          <li>答题不判分，交卷后统一批改</li>
+        </ul>
+        <button class="btn btn-primary" onclick="goChapters()">选择章节开始 →</button>
+      </div>
+      <div class="mode-card">
+        <div class="num">MODE 02</div>
+        <h3>随机模拟卷</h3>
+        <p>每套 100 道题，按题型比例从全库随机抽取，每次都是新卷。</p>
+        <ul class="mode-features">
+          <li>固定 100 题，覆盖全部题型</li>
+          <li>跨章随机组卷，无限次生成不重样</li>
+          <li>不限时作答，交卷后统一批改出分</li>
+        </ul>
+        <button class="btn btn-gold" onclick="startMock()">生成一套模拟卷 →</button>
+      </div>
+    </div>
+
+
+    <div class="wrong-entry" onclick="goWrong()">
+      <div class="we-left">
+        <div class="we-icon">✕</div>
+        <div>
+          <h4>错题本</h4>
+          <p>交卷后答错、未答的题目自动收录，可随时重看并导出 PDF</p>
+        </div>
+      </div>
+      <div class="we-right">
+        <span class="we-count"><span id="hWrong">0</span> <small>道错题</small></span>
+        <span class="we-go">查看 →</span>
+      </div>
+    </div>
+
+    <div class="section-label">刷题记录</div>
+    <div class="panel" id="historyPanel"></div>
+  </div>
+
+  <!-- 章节选择 -->
+  <div class="view" id="view-chapters">
+    <div class="back-row">
+      <button class="back-link" onclick="showView('home')"><span class="arrow">←</span> 返回首页</button>
+      <span class="pill"><span class="dot"></span>按章刷题</span>
+    </div>
+    <div class="section-label" style="margin-top:0">选择要练习的章</div>
+    <div class="chapter-grid" id="chapterGrid"></div>
+  </div>
+
+  <!-- 答题 -->
+  <div class="view" id="view-exam">
+    <div class="exam-bar">
+      <div class="exam-bar-inner">
+        <div class="exam-title" id="examTitle">刷题中</div>
+        <div class="exam-meta">
+          <span>不限时</span>
+          <span>已答 <b id="answeredCount">0</b> / <span id="examTotal">0</span></span>
+        </div>
+        <div class="exam-actions">
+          <button class="btn btn-ghost btn-sm" onclick="confirmExit()">退出</button>
+          <button class="btn btn-primary btn-sm" onclick="confirmSubmit()">交卷批改</button>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div class="exam-layout">
+      <div class="panel question-card" id="questionCard"></div>
+      <div class="panel sheet">
+        <h4>答题卡</h4>
+        <div class="sheet-sub" id="sheetSub">点击题号快速跳转</div>
+        <div class="sheet-groups" id="sheetGroups"></div>
+        <div class="sheet-legend">
+          <span><i class="legend-box done"></i>已答</span>
+          <span><i class="legend-box"></i>未答</span>
+          <span><i class="legend-box cur"></i>当前</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 成绩 -->
+  <div class="view" id="view-result">
+    <div class="back-row">
+      <button class="back-link" onclick="showView('home')"><span class="arrow">←</span> 返回首页</button>
+      <span class="pill"><span class="dot"></span>批改完成</span>
+    </div>
+    <div class="result-head">
+      <div class="result-score-row">
+        <div><span class="score-big" id="rScore">0</span><span class="score-unit">分</span></div>
+        <div>
+          <div class="result-verdict" id="rVerdict">继续加油</div>
+          <div class="result-summary" id="rSummary"></div>
+        </div>
+        <div class="result-counters">
+          <div class="rc ok"><b id="rOk">0</b><span>答对</span></div>
+          <div class="rc wrong"><b id="rWrong">0</b><span>答错</span></div>
+          <div class="rc blank"><b id="rBlank">0</b><span>未答</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel type-stats">
+      <h4>各题型正确率</h4>
+      <div id="typeStats"></div>
+    </div>
+    <div class="review-toolbar">
+      <div class="section-label" style="margin:0">逐题回顾</div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all" onclick="setFilter('all')">全部</button>
+        <button class="filter-tab" data-filter="wrong" onclick="setFilter('wrong')">错题</button>
+        <button class="filter-tab" data-filter="blank" onclick="setFilter('blank')">未答</button>
+      </div>
+    </div>
+    <div class="review-list" id="reviewList"></div>
+    <div class="result-actions">
+      <button class="btn btn-primary" id="retryBtn" onclick="retry()">再刷一次</button>
+      <button class="btn btn-ghost" onclick="startMock()">换一套模拟卷</button>
+      <button class="btn btn-ghost" onclick="showView('home')">返回首页</button>
+    </div>
+  </div>
+
+  <!-- 错题本 -->
+  <div class="view" id="view-wrong">
+    <div class="back-row">
+      <button class="back-link" onclick="showView('home')"><span class="arrow">←</span> 返回首页</button>
+      <span class="pill"><span class="dot"></span>错题本</span>
+    </div>
+    <div class="section-label" style="margin-top:0">我的错题本 <span id="wrongTotalLabel" style="font-size:13px;color:var(--ink-3);font-weight:400"></span></div>
+    <div class="wrong-toolbar">
+      <div class="wrong-filters">
+        <select class="wrong-select" id="wrongChapterFilter" onchange="renderWrong()"></select>
+        <select class="wrong-select" id="wrongTypeFilter" onchange="renderWrong()"></select>
+      </div>
+      <div class="wrong-actions">
+        <button class="btn btn-primary btn-sm" onclick="exportWrongPDF()">导出 PDF</button>
+        <button class="btn btn-ghost btn-sm" onclick="confirmClearWrong()">清空错题本</button>
+      </div>
+    </div>
+    <div class="review-list" id="wrongList"></div>
+  </div>
+
+</div>
+
+<div class="modal-mask" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">确认</h3>
+    <p id="modalText"></p>
+    <div class="modal-btns">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary btn-sm" id="modalOk">确定</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+const QUESTIONS = [{"id":1,"chapter":"《绪论》学习","type":"单选题","material":"","stem":"中国特色社会主义进入新时代,意味着近代以来久经磨难的中华民族迎来了从站起来、富起来到强起来的伟大飞跃,迎来了( )的光明前景。","options":{"A":"全面建成小康社会","B":"实现社会主主义现代化","C":"全体人民共同富裕","D":"实现中华民族伟大复兴"},"answer":"D","multi":false},{"id":2,"chapter":"《绪论》学习","type":"单选题","material":"","stem":"中国特色社会主义进入新时代,意味着( )在21世纪的中国焕发出强大生机活力,在世界上高高举起了中国特色社会主义伟大旗帜。","options":{"A":"科学社会主义","B":"社会主义思想","C":"社会主义改革思想","D":"社会主义实践"},"answer":"A","multi":false},{"id":3,"chapter":"《绪论》学习","type":"单选题","material":"","stem":"中国特色社会主义进入新时代,意味着中国特色社会主义道路、理论、制度、文化不断发展,拓展了发展中国家走向现代化的途径,给世界上那些既希望加快发展又希望保持自身独立性的国家和民族提供了全新选择,为解决人类问题贡献了( )。","options":{"A":"中国模式","B":"中国方法","C":"中国道路","D":"中国智慧和中国方案"},"answer":"D","multi":false},{"id":4,"chapter":"《绪论》学习","type":"单选题","material":"","stem":"中国梦是全国各族人民的共同理想,( )是党带领人民历经千辛万苦找到的实现中国梦的正确道路。","options":{"A":"全面建成小康社会","B":"实现社会主主义现代化","C":"中国特色社会主义","D":"实现中华民族伟大复兴"},"answer":"C","multi":false},{"id":5,"chapter":"《绪论》学习","type":"单选题","material":"","stem":"从全面建成小康社会到基本实现现代化,再到全面建成( ),是新时代中国特色社会主义发展的战略安排。","options":{"A":"社会主义和谐社会","B":"社会主义文化强国","C":"社会主义现代化强国","D":"社会主义经济强国"},"answer":"C","multi":false},{"id":6,"chapter":"《绪论》学习","type":"单选题","material":"","stem":"大学生应把学习作为( ),树立梦想从学习开始、事业靠本领成就的观念,让勤奋学习成为青春远航的动力,让增长本领成为青春搏击的能量。","options":{"A":"首要任务","B":"重要任务","C":"基本任务","D":"主要任务二. 多选题(共12题,63.6分)"},"answer":"A","multi":false},{"id":7,"chapter":"《绪论》学习","type":"单选题","material":"","stem":"思想道德为法律的制定、发展和完善提供( ),是社会主义法律正当性和合理性的重要基础。","options":{"A":"道德标准","B":"价值准则","C":"精神支撑","D":"道义支持"},"answer":"B","multi":false},{"id":8,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"中国梦是历史的、现实的,也是未来的。它凝结着无数仁人志士的不懈努力,承载着全体中华儿女的共同向往,昭示着( )的美好前景。","options":{"A":"国家富强","B":"民族振兴","C":"人民幸福","D":"社会和谐"},"answer":"ABC","multi":true},{"id":9,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"大学阶段,是人生发展的重要时期,是( )形成的关键时期。","options":{"A":"法制观","B":"世界观","C":"价值观","D":"人生观"},"answer":"BCD","multi":true},{"id":10,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"中国特色社会主义新时代属于每一个人,每一个人都是新时代的( )","options":{"A":"见证者","B":"旁观者C 开创者","C":"开创者","D":"建设者"},"answer":"ACD","multi":true},{"id":11,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"青年兴则国家兴,青年强则国家强。青年一代( ),国家就有前途,民族就有希望。","options":{"A":"有理想","B":"有本领","C":"有知识","D":"有担当"},"answer":"ABD","multi":true},{"id":12,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"大学生要有作为中华儿女的骄傲和自豪,爱党、爱国、爱社会主义,树立坚定的政治方向和远大的人生志向,坚定中国特色社会主义的( )。","options":{"A":"道路自信","B":"理论自信","C":"制度自信","D":"文化自信"},"answer":"ABCD","multi":true},{"id":13,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"作为实现中华民族伟大复兴的生力军,大学生的担当精神体现为( )。","options":{"A":"奉献祖国","B":"奉献人民","C":"尽心尽力","D":"勇于担责"},"answer":"ABCD","multi":true},{"id":14,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"做有理想有本领有担当的时代新人,必须具备良好的( )。","options":{"A":"思想道德素质","B":"政治素养","C":"法治素养","D":"文化素养"},"answer":"ACD","multi":true},{"id":15,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"思想道德素质是人们的( )和行为习惯等方面品质和能力的综合体现,反映着一个人的思想境界和道德风貌,是促进个体健康成长、社会发展进步的重要保障。","options":{"A":"思想观念","B":"政治立场","C":"价值取向","D":"道德情操"},"answer":"ABCD","multi":true},{"id":16,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"法治素养是指人们通过学习法律知识、理解法律本质、运用法治思维、( )的素质、修养和能力,对于保证人们尊崇法治、遵守法律具有重要的意义。","options":{"A":"树立法制观念","B":"依法维护权利","C":"依法履行义务","D":"遵守法律法规"},"answer":"BC","multi":true},{"id":17,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"大学生应当通过( ),牢固树立坚定的理想信念和正确的价值观念,陶冶高尚的道德情操,增强尊法学法守法用法的自觉性,不断提高自身的思想道德素质和法治素养。","options":{"A":"加强修养","B":"接受监督","C":"理论学习","D":"实践体验"},"answer":"CD","multi":true},{"id":18,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"学习思想道德修养与法律基础,有助于大学生形成正确的道德认知,积极投身道德实践,做到( )。","options":{"A":"明大德","B":"守公德","C":"严私德","D":"讲道德"},"answer":"ABC","multi":true},{"id":19,"chapter":"《绪论》学习","type":"多选题","material":"","stem":"学习思想道德修养与法律基础,有助于大学生全面把握社会主义法律的本质、运行和体系,理解中国特色社会主义法治体系和法治道路的精髓,增进法治意识,养成法治思维,更好行使法律权利、履行法律义务,做到( )。","options":{"A":"尊法","B":"学法","C":"守法","D":"用法"},"answer":"ABCD","multi":true},{"id":20,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"人生观是人们关于( )。","options":{"A":"人生目的的观点和看法","B":"人生态度的观点和看法","C":"人生价值的观点和看法","D":"人生目的、人生态度、人生价值等问题的总观点和总看法"},"answer":"D","multi":false},{"id":21,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"人类在脱离动物状态而转变为人的过程中,( )发挥了决定性作用。","options":{"A":"思考","B":"劳动","C":"行走","D":"学习"},"answer":"B","multi":false},{"id":22,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"马克思指出:“蜘蛛的活动与织工的活动相似,蜜蜂建筑蜂房的本领使人间的许多建筑师感到惭愧。但是,最蹩脚的建筑师从一开始就比最灵巧的蜜蜂高明的地方,是他在用蜂蜡建筑蜂房以前,已经在自己的头脑中把它建成了。”这句话说明( )。","options":{"A":"人的实践活动是有意识的","B":"蜜蜂也有意识","C":"意识决定实践","D":"实践对意识具有反作用"},"answer":"A","multi":false},{"id":23,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"人对自身的认识,既是一个古老的问题,又是一个常新的问题。对人的认识,核心在于认识( )。","options":{"A":"人的思维","B":"人的活动","C":"人的发展","D":"人的本质"},"answer":"D","multi":false},{"id":24,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"( )决定了人的本质。","options":{"A":"人的意识","B":"人的思考","C":"人的活动","D":"人的社会关系的总和"},"answer":"D","multi":false},{"id":25,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"“人的本质不是单个人所固有的抽象物,在其现实性上,它是一切社会关系的总和。”这说明( )。","options":{"A":"自然属性是人的本质属性","B":"社会属性是人的本质属性","C":"自然属性和社会属性都是人的本质属性","D":"自然属性和社会属性都不是人的本质属性"},"answer":"B","multi":false},{"id":26,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"人生观主要内容的三个方面相互联系、相辅相成,其中,人生观的核心是( )","options":{"A":"人生目的","B":"人生态度","C":"人生价值","D":"人生信仰"},"answer":"A","multi":false},{"id":27,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"人生观主要内容的三个方面相互联系、相辅相成,其中,( )是人生观的表现和反映。","options":{"A":"人生目的","B":"人生态度","C":"人生价值","D":"人生信仰"},"answer":"B","multi":false},{"id":28,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"人生目的是对“人为什么活着”这一人生根本问题的认识和回答,是指( )。","options":{"A":"生活在一定历史条件下的人在人生实践中关于自身行为的根本指向和人生追求","B":"人的生活实践对于社会和个人所具有的意义和作用","C":"人们在实践中形成的对于人生目的和意义的根本看法","D":"人们通过生活实践形成的对人生问题的一种稳定的心理倾向和精神状态"},"answer":"A","multi":false},{"id":29,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"人生态度是人生观的重要内容,是指( )。","options":{"A":"人生实践活动的总目标","B":"人的生活实践对于社会和个人所具有的意义和作用","C":"人们在实践中形成的对于人生目的和意义的根本看法","D":"人们通过生活实践形成的对人生问题的一种稳定的心理倾向和精神状态"},"answer":"D","multi":false},{"id":30,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"人生价值是人生观的重要内容,是指( )。","options":{"A":"人生实践活动的总目标","B":"人的生活实践对于社会和个人所具有的意义和作用","C":"人们在实践中形成的对于人生目的和意义的根本看法","D":"人们通过生活实践形成的对人生问题的一种稳定的心理倾向和精神状态"},"answer":"B","multi":false},{"id":31,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"世界观是人们对生活在其中的世界以及人与世界的关系的总体看法和根本观点。人生观与世界观有密切的关系,( )。","options":{"A":"世界观决定人生观","B":"人生观决定世界观","C":"世界观不能决定人生观","D":"世界观与人生观无关"},"answer":"A","multi":false},{"id":32,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"个人与社会的关系问题是认识和处理人生问题的重要着眼点和出发点。个人与社会的关系,最根本的是()。","options":{"A":"个人与集体的关系","B":"个人与个人的关系","C":"个人与国家的关系","D":"个人利益与社会利益的关系"},"answer":"D","multi":false},{"id":33,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"人的( )决定了人只有在推动社会进步的过程中,才能实现自我的发展。","options":{"A":"独立性","B":"利益性","C":"社会性","D":"创新性"},"answer":"C","multi":false},{"id":34,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"人生的意义,需要从( )的角度进行审视和评价。","options":{"A":"人生目的","B":"人生态度","C":"人生理想","D":"人生价值"},"answer":"D","multi":false},{"id":35,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"“塞翁失马,焉知非福”,告诉我们应该树立正确的( )二. 多选题(共10题,36分)","options":{"A":"得失观","B":"义利观","C":"苦乐观","D":"生死观"},"answer":"A","multi":false},{"id":36,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":".司马迁说过“人固有一死,或重于泰山,或轻于鸿毛”,这一千古名句说明人应该树立正确的( )。","options":{"A":"得失观","B":"荣辱观","C":"苦乐观","D":"生死观"},"answer":"D","multi":false},{"id":37,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"单选题","material":"","stem":"爱因斯坦说“一个人对社会的价值,首先取决于他的感情、思想和行动对增进人类利益有多大作用,而不应看他取得什么”。这意味着在人生价值中( )。","options":{"A":"自我价值就是社会价值","B":"社会价值就是个人价值","C":"个人对社会的责任和贡献是第一位的","D":"社会对个人的尊重和满足是第一位的"},"answer":"C","multi":false},{"id":38,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"多选题","material":"","stem":"人生观决定着人生道路的方向。人生观的主要内容包括( )","options":{"A":"人生目的","B":"人生态度","C":"人生价值","D":"人生理想"},"answer":"ABC","multi":true},{"id":39,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"多选题","material":"","stem":"人生目的在人生实践中有着重要作用,主要包括( )。","options":{"A":"人生目的决定人生道路","B":"人生目的决定人生意义","C":"人生目的决定人生态度","D":"人生目的决定人生价值选择"},"answer":"ACD","multi":true},{"id":40,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"多选题","material":"","stem":"人生价值内在地包含了人生的自我价值和社会价值两个方面。二者既相互区别,又密切联系,( )。","options":{"A":"人生的自我价值的实现是个体为社会创造更大价值的前提","B":"人生的自我价值是个体生存和发展的必要条件","C":"人生的社会价值是社会存在和发展的重要条件","D":"人生社会价值的实现是个体自我完善、全面发展的保障"},"answer":"ABCD","multi":true},{"id":41,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"多选题","material":"","stem":"客观、公正、准确地评价社会成员人生价值的大小,除了要掌握科学的标准外,还需要掌握恰当的评价方法,要做到( )。","options":{"A":"坚持能力有大小与贡献须尽力相统一","B":"坚持物质贡献与精神贡献相统一","C":"坚持物质贡献第一性","D":"坚持完善自身与贡献社会相统一"},"answer":"ABD","multi":true},{"id":42,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"多选题","material":"","stem":"人们的实践活动从来都不是随心所欲的,任何人都只能在一定的主客观条件下去实现自己的人生价值。因此,正确把握人生价值实现的条件至关重要,这些条件包括( )。","options":{"A":"要从社会客观条件出发","B":"要从个体自身条件出发","C":"要不断增强实现人生价值的能力和本领","D":"要从个体需要出发"},"answer":"ABCD","multi":true},{"id":43,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"多选题","material":"","stem":"大学生要科学认识实际生活中的各种问题,勇敢面对和正确处理各种人生矛盾。要树立正确的( )","options":{"A":"幸福观","B":"得失观与苦乐观","C":"顺逆观","D":"生死观与荣辱观"},"answer":"ABCD","multi":true},{"id":44,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"多选题","material":"","stem":"如何认识、对待生与死,体现了一个人人生境界的高低,更直接影响着他的实际生活。以下观点体现了正确生死观的是( )。","options":{"A":"人生自古谁无死,留取丹心照汗青","B":"人固有一死,或重于泰山,或轻于鸿毛","C":"要把有限的生命,投入到无限的为人民服务中","D":"今朝有酒今朝醉,及时行乐"},"answer":"ABC","multi":true},{"id":45,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"多选题","material":"","stem":"由于受国内外各种错误思潮、腐朽观念等因素的影响,现实中还存在( )等种种错误的人生观。","options":{"A":"拜金主义","B":"享乐主义","C":"集体主义","D":"极端个人主义"},"answer":"ABD","multi":true},{"id":46,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"多选题","material":"","stem":"当代大学生担当新时代赋予的历史责任,应当( ),在服务人民、奉献社会的实践中创造有意义的人生。","options":{"A":"与历史同向","B":"与祖国同行","C":"与人民同在","D":"与专业一致"},"answer":"ABC","multi":true},{"id":47,"chapter":"第一章 领悟人生真谛 把握人生方向","type":"多选题","material":"","stem":"没有正确的人生态度,再崇高的人生目标也难以真正实现。积极进取的人生态度要求( )","options":{"A":"人生当务实","B":"人生应乐观","C":"人生要享乐","D":"人生须认真"},"answer":"ABD","multi":true},{"id":48,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"( )是人们在实践中形成的、有实现可能性的、对未来社会和自身发展目标的向往与追求,是人们的世界观、人生观和价值观在奋斗目标上的集中体现。","options":{"A":"理想","B":"B志向","C":"信念","D":"信仰"},"answer":"A","multi":false},{"id":49,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"理想的( ),不仅体现为它受时代条件的制约,而且体现为它随着时代的发展而发展。","options":{"A":"超越性","B":"实践性","C":"时代性","D":"多样性"},"answer":"C","multi":false},{"id":50,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"( )是中国特色社会主义最本质的特征。","options":{"A":"改革开放","B":"依法治国","C":"中国共产党的领导","D":"人民当家作主4 (单选题)()是实现社会主义现代化指引中国人民创造自己美好生活的必由之路讲解"},"answer":"C","multi":false},{"id":51,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"( )是实现社会主义现代化、指引中国人民创造自己美好生活的必由之路","options":{"A":"和平发展道路","B":"中国特色社会主义道路","C":"社会主义道路","D":"共产主义道路"},"answer":"B","multi":false},{"id":52,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"( )是改革开放以来党的全部理论和实践的主题,是党和人民历尽千辛万苦、付出巨大代价取得的根本成就。","options":{"A":"科学社会主义","B":"马克思主义","C":"中国特色社会主义","D":"共产主义"},"answer":"C","multi":false},{"id":53,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"中国共产党从成立之日起,就确立了( )的远大理想,始终团结带领中国人民朝着这个伟大理想前行。","options":{"A":"社会主义","B":"中国特色社会主义","C":"共产主义","D":"马克思主义"},"answer":"C","multi":false},{"id":54,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"( )是党和人民事业不断发展的参天大树之根本,是党和人民不断奋进的万里长河之泉源。","options":{"A":"社会主义","B":"中国特色社会主义","C":"共产主义","D":"马克思主义"},"answer":"D","multi":false},{"id":55,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"( )是指导党和人民沿着中国特色社会主义道路实现中华民族伟大复兴的正确理论,是立于时代前沿、与时俱进的科学理论。","options":{"A":"马克思主义理论","B":"中国特色社会主义理论体系","C":"习近平新时代中国特色社会主义思想","D":"马克思主义中国化理论体系"},"answer":"B","multi":false},{"id":56,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"个人理想与社会理想的关系实质上是( )关系在理想层面的反映。","options":{"A":"公民与国家","B":"公民与社会","C":"个人与社会","D":"个人与集体"},"answer":"C","multi":false},{"id":57,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"加强思想修养、提高精神境界,必须牢牢把握理想信念这个( )。","options":{"A":"基础","B":"本质","C":"核心","D":"关键"},"answer":"C","multi":false},{"id":58,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"( )具有与时俱进的理论品格和持久生命力。","options":{"A":"社会主义","B":"马克思主义","C":"共产主义","D":"中国特色社会主义"},"answer":"B","multi":false},{"id":59,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"( )是人们在一定的认识基础上确立的对某种思想或事物坚信不疑并身体力行的精神状态。","options":{"A":"信仰B 意志","B":"意志","C":"信念","D":"理想"},"answer":"C","multi":false},{"id":60,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"( )是衡量一个人精神境界高下的重要标尺。","options":{"A":"道德品质","B":"理想信念","C":"政治信仰","D":"修养品性"},"answer":"B","multi":false},{"id":61,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"在整个理想体系中,( )是最根本、最重要的。","options":{"A":"社会理想","B":"个人理想","C":"共同理想","D":"共产主义理想"},"answer":"A","multi":false},{"id":62,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"个人理想的实现,必须以( )的实现为前提和基础。","options":{"A":"社会理想","B":"社会主义理想","C":"共产主义理想","D":"共同理想"},"answer":"A","multi":false},{"id":63,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"( )是现实运动和长远目标相统一的过程。","options":{"A":"马克思主义","B":"共产主义二. 多选题(共15题,44.9分)","C":"社会主义","D":"中国特色社会主义"},"answer":"B","multi":false},{"id":64,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"( )是最高层次的信念,具有最大的统摄力。","options":{"A":"志向","B":"信仰","C":"理想","D":"意志"},"answer":"B","multi":false},{"id":65,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"马克思主义体现了( )的统一。","options":{"A":"阶级性与实践性","B":"逻辑性与革命性","C":"科学性和革命性","D":"理论性与战斗性"},"answer":"C","multi":false},{"id":66,"chapter":"第二章 坚定理想信念","type":"单选题","material":"","stem":"理想信念是一个思想认识问题,更是一个( )问题。","options":{"A":"理论","B":"实践","C":"立场","D":"原则"},"answer":"B","multi":false},{"id":67,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"历史和现实都告诉我们,只有( )。","options":{"A":"中国特色社会主义才能救中国","B":"社会主义才能救中国","C":"社会主义才能发展中国","D":"中国特色社会主义才能发展中国"},"answer":"BD","multi":true},{"id":68,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"信念是( )的有机统一体,为人们矢志不渝、百折不挠地追求理想目标提供了强大的精神动力。","options":{"A":"认知","B":"情感","C":"道德","D":"意志"},"answer":"ABD","multi":true},{"id":69,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"理想具有( )","options":{"A":"超越性","B":"实践性","C":"可能性","D":"时代性"},"answer":"ABD","multi":true},{"id":70,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"当一个人抱有坚定的信念时,他就会全身心投入到为实现目标而努力奋斗的事业中去,( )。","options":{"A":"行为上坚定不移","B":"态度上充满热情","C":"情绪上的积极强烈","D":"精神上高度集中"},"answer":"ABD","multi":true},{"id":71,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"中国特色社会主义制度是当代中国发展进步的根本制度保障,是具有( )的先进制度。","options":{"A":"强大自我完善能力","B":"鲜明中国特色","C":"明显制度优势","D":"充满生机活力"},"answer":"ABC","multi":true},{"id":72,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"信念具有( )。","options":{"A":"多样性","B":"超越性","C":"执着性","D":"实践性"},"answer":"AC","multi":true},{"id":73,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"中国共产党自诞生之日起,就把( )作为自己的初心和使命,并团结带领全国各族人民不懈奋斗,战胜各种艰难险阻,不断取得革命、建设、改革的伟大胜利。","options":{"A":"为中华民族谋复兴","B":"全心全意为人民服务","C":"为中国人民谋幸福","D":"实现中华民族伟大复兴的中国梦"},"answer":"AC","multi":true},{"id":74,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"墨子说“志不强者智不达”,诸葛亮说“志当存高远”。这里的“志”具有双重含义:( )。","options":{"A":"对未来目标的向往","B":"对社会的不懈追求","C":"对真理的不断探索","D":"实现奋斗目标的顽强意志"},"answer":"AD","multi":true},{"id":75,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"改革开放以来我们取得一切成绩和进步的根本原因,归结起来就是( )。","options":{"A":"开辟了中国特色社会主义道路","B":"形成了中国特色社会主义理论体系","C":"发展了中国特色社会主义文化","D":"确立了中国特色社会主义制度"},"answer":"ABCD","multi":true},{"id":76,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"理想的实现是一个过程,具有( )。","options":{"A":"艰巨性","B":"曲折性","C":"复杂性","D":"长期性"},"answer":"ABD","multi":true},{"id":77,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"共产主义社会是( )。","options":{"A":"物质财富极大丰富","B":"实现按需分配","C":"人的精神境界极大提高","D":"每个人自由而全面发展的社会"},"answer":"ABCD","multi":true},{"id":78,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"实践证明,马克思主义只要( ),就能焕发出强大的生命力、创造力和感召力。","options":{"A":"与未来发展相契合","B":"与本国国情相结合","C":"与时代发展同进步","D":"与人民群众共命运"},"answer":"ABCD","multi":true},{"id":79,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"在信念体系中,( )。","options":{"A":"高层次的信念决定低层次的信念","B":"低层次的信念决定高层次的信念","C":"高层次的信念服从低层次的信念D 低层次的信念服从高层次的信念","D":"低层次的信念服从高层次的信念"},"answer":"AD","multi":true},{"id":80,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"新时代大学生应当( )。","options":{"A":"在实践中化理想为现实","B":"确立马克思主义的科学信仰","C":"树立共产主义的远大理想","D":"中国特色社会主义共同理想"},"answer":"BCD","multi":true},{"id":81,"chapter":"第二章 坚定理想信念","type":"多选题","material":"","stem":"在伦敦海格特公墓的马克思墓碑上,镌刻着马克思的一句名言:“哲学家们只是用不同的方式解释世界,而问题在于改变世界。”这鲜明地表明了( )。","options":{"A":"马克思主义对哲学家的基本要求","B":"马克思主义重视实践","C":"哲学家的基本特点","D":"以改造世界为己任的基本特征"},"answer":"BD","multi":true},{"id":82,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"实现( )的中国梦必须弘扬中国精神,这就是以爱国主义为核心的民族精神,以改革创新为核心的时代精神。","options":{"A":"全面小康社会","B":"社会主义现代化","C":"中华民族伟大复兴","D":"共产主义"},"answer":"C","multi":false},{"id":83,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"实现中华民族伟大复兴的中国梦必须弘扬( ),这就是以爱国主义为核心的民族精神,以改革创新为核心的时代精神。","options":{"A":"创业精神","B":"艰苦奋斗精神","C":"中国精神","D":"改革精神"},"answer":"C","multi":false},{"id":84,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"中华民族在五千多年的历史进程中,不仅创造出光辉灿烂、享誉世界的中华文明,也形成了一个贯穿于中华民族奋斗历程的优秀传统,即( )。","options":{"A":"实用主义","B":"崇尚精神","C":"理想主义","D":"义利结合"},"answer":"B","multi":false},{"id":85,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"( )是一个民族在长期共同生活和社会实践中形成的,为本民族大多数成员所认同的价值取向、思维方式、道德规范、精神气质的总和。","options":{"A":"民族心理","B":"民族精神","C":"民族情感","D":"民族个性"},"answer":"B","multi":false},{"id":86,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"民族精神是中华民族生命力、凝聚力、创造力的不竭源泉。中华民族在五千年的发展中所形成的伟大民族精神的核心是( )。","options":{"A":"英雄主义","B":"人道主义","C":"社会主义","D":"爱国主义"},"answer":"D","multi":false},{"id":87,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"( )是社会主义核心价值体系的精髓。","options":{"A":"民族精神","B":"时代精神","C":"民族精神与时代精神","D":"改革创新精神"},"answer":"C","multi":false},{"id":88,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"( )常常被称为国家和民族的胎记,是一个民族得以延续的精神基因。","options":{"A":"民族心理","B":"文化传统","C":"民族情感","D":"民族个性"},"answer":"B","multi":false},{"id":89,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"在当代中国,爱国主义首先体现在( )。","options":{"A":"对骨肉同胞的热爱","B":"对社会主义中国的热爱","C":"对祖国大好河山的热爱","D":"对祖国灿烂文化的热爱"},"answer":"B","multi":false},{"id":90,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"国家主权、财富、民族发展和进步的基本载体是( )。","options":{"A":"国家的经济实力","B":"国家的政治制度","C":"祖国的灿烂文化","D":"祖国的大好河山"},"answer":"D","multi":false},{"id":91,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"范仲淹的“先天下之忧而忧,后天下之乐而乐”体现了爱国主义传统的( )。","options":{"A":"热爱祖国、矢志不渝","B":"天下兴亡、匹夫有责","C":"维护统一、反对分裂","D":"同仇敌忾、抵御外侮"},"answer":"B","multi":false},{"id":92,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"新时期爱国主义必须坚持和弘扬爱国主义精神,必须把( )放在突出位置。","options":{"A":"维护国家的根本利益","B":"建设中国特色社会主义","C":"保卫祖国,抵抗侵略","D":"维护祖国统一"},"answer":"D","multi":false},{"id":93,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"爱国主义与爱社会主义的统一是中国历史发展的( )。. (单选题)爱国主义与爱社会主义的统是中国历史发展的( )。","options":{"A":"必然选择","B":"必然结果","C":"必然道路","D":"必然条件"},"answer":"B","multi":false},{"id":94,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"解决台湾问题,实现祖国完全统一,是中华儿女的共同心愿,是中华民族的( )所在。","options":{"A":"根本目标","B":"根本利益","C":"基本目标","D":"基本利益"},"answer":"B","multi":false},{"id":95,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"( )的制定和实施,表明了全中国人民坚决反对“台独”,捍卫国家主权和领土完整的共同意志和坚强决心。","options":{"A":"《国防法》","B":"《国家安全法》","C":"《兵役法》","D":"《反分裂国家法》"},"answer":"D","multi":false},{"id":96,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"在如何把握经济全球化趋势和爱国主义的相互关系的问题上,下列观念中不正确的是( )。","options":{"A":"科学没有国界,但科学家有祖国","B":"人有地域和信仰的不同,报效祖国之心就会有差别","C":"在经济全球化背景下,爱国主义并没有也不会过时","D":"经济全球化过程中要坚决维护国家的主权和尊严"},"answer":"B","multi":false},{"id":97,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"被评为“两弹一星”的功臣而受到国家表彰的钱学森,抛弃国外优越的生活和工作条件,历经千难万险回归祖国这充分说明( )国,这充分说明( )。","options":{"A":"科学知识无国界","B":"当今世界综合国力的竞争集中体现为科技的竞争","C":"科学没有国界,但科学家有祖国","D":"经济全球化过程中要维护祖国的尊严"},"answer":"C","multi":false},{"id":98,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"( )不仅是对生活在中国大陆的中国公民的要求,而且是对全体中华儿女包括港澳台同胞以及海外侨胞的基本要求。","options":{"A":"爱国主义与爱社会主义的一致性","B":"爱国主义与拥护祖国统一的一致性","C":"爱国主义与爱中国共产党的一致性","D":"爱国主义与国际主义的一致性"},"answer":"B","multi":false},{"id":99,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"中华民族精神源远流长,包含着丰富的内容,其中,夸父追日、大禹治水、愚公移山、精卫填海等动人的传说,体现的是中华民族精神的( )。","options":{"A":"英勇奋战","B":"团结统一","C":"自强不息","D":"爱好和平"},"answer":"C","multi":false},{"id":100,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"爱国应当是一种( ),不是简单的情感表达,要讲原则、守纪律,以合理合法的方式来进行。","options":{"A":"激进的行为","B":"感性的行为","C":"理性的行为","D":"随机的行为"},"answer":"C","multi":false},{"id":101,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"在经济全球化背景下,一些人极力鼓吹政治和文化一体化,这是别有用心的。在参与经济全球化过程中一定要坚决维护国家的( )。","options":{"A":"经济高速发展","B":"主权和尊严","C":"经济独立","D":"文化安全"},"answer":"B","multi":false},{"id":102,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"( )精神既是对中华民族革故鼎新优良传统的继承弘扬,也是中国人民在改革开放伟大实践中体现出来的精神品格和精神特征。","options":{"A":"改革开放","B":"改革创新","C":"与时俱进","D":"实事求是"},"answer":"B","multi":false},{"id":103,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"改革创新精神是激发社会创造力的强大力量。其中创新指的是全面的创新,既包括理论创新,也包括制度创新、科技创新和( )以及其他各方面创新。","options":{"A":"管理创新","B":"治理创新","C":"服务创新","D":"文化创新"},"answer":"D","multi":false},{"id":104,"chapter":"第三章 弘扬中国精神","type":"单选题","material":"","stem":"实施创新驱动发展战略,最根本的是要增强( ),最紧迫的是要破除机制体制障碍。","options":{"A":"协作能力","B":"执政能力","C":"攻关能力","D":"自主创新能力二. 多选题(共14题,37.9分)"},"answer":"D","multi":false},{"id":105,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"中华民族之所以能在五千多年的历史进程中历经挫折而不屈,屡遭坎坷而不馁,主要原因在于具有一种( )的精神。","options":{"A":"伟大创造","B":"伟大奋斗","C":"伟大团结","D":"伟大梦想"},"answer":"ABCD","multi":true},{"id":106,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"所谓民族精神,是指一个民族在长期共同生活和社会实践中形成的,为本民族大多数成员所认同的( )的总和。","options":{"A":"价值取向","B":"思维方式","C":"道德规范","D":"精神气质"},"answer":"ABCD","multi":true},{"id":107,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"中国精神作为兴国强国之魂,主要表现为( )。","options":{"A":"推进复兴伟业的精神定力","B":"体现中国特色的硬指标","C":"凝聚中国力量的精神纽带","D":"激发创新创造的精神动力"},"answer":"ACD","multi":true},{"id":108,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"爱国主义是( ),在不同的历史条件和文化背景下所形成的爱国主义,总是具有不同的内涵和特点。","options":{"A":"具体的、","B":"抽象的","C":"历史的","D":"现实的"},"answer":"ACD","multi":true},{"id":109,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"爱祖国不是抽象的,而是具体的。爱祖国就是要( )。","options":{"A":"爱祖国的大好河山","B":"爱自己的骨肉同胞","C":"爱祖国的灿烂文化","D":"爱自己的国家"},"answer":"ABCD","multi":true},{"id":110,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"新的国家安全观包括( )。","options":{"A":"政治安全和国防安全","B":"经济安全和科技安全","C":"文化安全","D":"生态安全"},"answer":"ABCD","multi":true},{"id":111,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"爱国主义体现了人民群众对自己祖国的深厚情感,反映了个人对祖国的依存关系,是人们对自己故土家园、民族和文化的归属感、认同感、尊严感和荣誉感的统一。在我国爱国主义( )。","options":{"A":"只是道德要求,不是法律规范","B":"既继承了优良传统,有具有时代特征","C":"体现了爱国主义与社会主义的一致性","D":"体现了爱国主义与拥护祖国统一的一致性"},"answer":"BCD","multi":true},{"id":112,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"爱国主义体现了人民群众对自己祖国的深厚感情,是人们对自己故土家园以及民族和文化的( )的统一。","options":{"A":"归属感","B":"认同感","C":"尊严感","D":"荣誉感"},"answer":"ABCD","multi":true},{"id":113,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"新时代大学生应当高扬爱国主义的旗帜,努力做到( ),为国家和民族做出应有的贡献。","options":{"A":"立报国之志","B":"增建国之才","C":"践爱国之行","D":"有忧国之心"},"answer":"ABCD","multi":true},{"id":114,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"和平统一最符合台湾同胞在内的中华民族的根本利益。如何促进两岸关系积极发展,其关键在于( )。","options":{"A":"坚持一个中国原则","B":"推进两岸合作交流","C":"切实保障台湾同胞权益","D":"反对“台独”分裂图谋"},"answer":"ABD","multi":true},{"id":115,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"下列表述能正确体现时代精神与民族精神之间关系的是( )。","options":{"A":"时代精神是民族精神的时代性体现","B":"时代精神是民族精神形成的重要基础和依托","C":"两者有机结合,构成了中国精神的本质内容","D":"民族精神是时代精神形成的重要基础和依托"},"answer":"ACD","multi":true},{"id":116,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"时代精神是在新的历史条件下形成和发展的,体现民族特质,顺应时代潮流的思想观念、( )的总和。","options":{"A":"行为方式","B":"价值取向","C":"精神风貌","D":"社会风尚2 7"},"answer":"ABCD","multi":true},{"id":117,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"新时代大学生置身于实现中华民族伟大事业的洪流之中,理应肩负时代使命。大学生弘扬改革创新精神包括( )。","options":{"A":"树立改革创新的自觉意识","B":"增强改革创新的能力本领","C":"以坚定的信念实现自我价值","D":"追求自我的人生价值目标"},"answer":"AB","multi":true},{"id":118,"chapter":"第三章 弘扬中国精神","type":"多选题","material":"","stem":"当代中国,社会发展离不开改革创新,弘扬改革创新的必要性表现为( )。","options":{"A":"创新始终是推动人类社会发展的第一动力","B":"构建和谐社会的迫切需要","C":"创新能力是当今国际竞争新优势的集中体现","D":"创新是我国赢得未来的必然要求"},"answer":"ACD","multi":true},{"id":119,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"( )承载着一个民族、一个国家的精神追求,体现着一个社会评判是非曲直的价值标准。","options":{"A":"社会主义核心价值观","B":"核心价值观","C":"社会主义荣辱观","D":"中华民族伟大复兴的中国梦"},"answer":"B","multi":false},{"id":120,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"2018年3月,( )通过宪法修正案,把国家倡导社会主义核心价值观正式写入宪法,进一步凸显了社会主义核心价值观的重大意义。","options":{"A":"十九届一中全会","B":"十九届二中全会","C":"十三届全国人大一次会议","D":".十三届全国人大二次会议"},"answer":"C","multi":false},{"id":121,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"培育和弘扬社会主义核心价值观,必须立足( )","options":{"A":"中华优秀传统文化","B":"马克思主义理论","C":"中华民族传统美德","D":"中国特色社会主义理想信念4 (单选题)()是涵养社会主义核心价值观的重要源泉是中华民族的精神命脉讲解"},"answer":"A","multi":false},{"id":122,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"( )是涵养社会主义核心价值观的重要源泉,是中华民族的精神命脉。","options":{"A":"中华优秀传统文化","B":"马克思主义理论","C":".中华民族传统美德","D":"中国特色社会主义理想信念"},"answer":"A","multi":false},{"id":123,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"( )是社会主义核心价值观的实践根据。","options":{"A":"中国特色社会主义经济建设","B":"中国特色社会主义政治建设","C":"中国特色社会主义建设","D":"中国特色社会主义文化建设"},"answer":"C","multi":false},{"id":124,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"社会主义核心价值观的( ),体现在它是社会主义制度所坚持和追求的核心价值理念。","options":{"A":"人民性","B":"先进性","C":"真实性","D":"实践性"},"answer":"B","multi":false},{"id":125,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"( )反映了人们对美好社会的期望和憧憬,是衡量现代社会是否充满活力又和谐有序的重要标志。","options":{"A":"富强、民主、文明、和谐","B":"爱国、敬业、诚信、友善","C":"爱岗、敬业、公平、正义","D":"自由、平等、公正、法治"},"answer":"D","multi":false},{"id":126,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"社会主义核心价值观之所以彰显出强大的生命力、吸引力和感召力,正因其深深地扎根于( )的生动实践之中。","options":{"A":"中国特色社会主义经济建设","B":"中国特色社会主义政治建设","C":"中国特色社会主义建设","D":"中国特色社会主义文化建设"},"answer":"C","multi":false},{"id":127,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"深深地根植于( ),是社会主义核心价值观历史底蕴的集中体现。","options":{"A":"社会主义先进文化","B":"大众文化","C":".中华优秀传统文化","D":"中国特色社会主义文化"},"answer":"C","multi":false},{"id":128,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"( )以无可辩驳的事实生动展示着社会主义核心价值观的生机活力。","options":{"A":"中国特色社会主义经济建设","B":"中国特色社会主义政治建设","C":"中国特色社会主义建设","D":"中国特色社会主义文化建设"},"answer":"C","multi":false},{"id":129,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"( )是文化软实力的灵魂、文化软实力建设的重点。","options":{"A":"核心价值观","B":"民族精神","C":"文化承载力","D":"中华优秀传统文化"},"answer":"A","multi":false},{"id":130,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"蔡元培曾经说过:“若无德,则虽体魄智力发达,适足助其为恶。”道德之于个人、之于社会,都具有基础性意义,做人做事第一位的是( )。","options":{"A":"崇德修身","B":"志存高远C 明辨是非二. 多选题(共15题,50.5分)","C":"明辨是非","D":"自强自立"},"answer":"A","multi":false},{"id":131,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"社会主义核心价值观之所以彰显出强大的生命力、吸引力和感召力,正因其深深地扎根于( )的生动实践之中。","options":{"A":"中国特色社会主义经济建设","B":"中国特色社会主义政治建设","C":"中国特色社会主义建设","D":"中国特色社会主义文化建设"},"answer":"C","multi":false},{"id":132,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"( )从价值观的层面,清晰地展现了我们所推进的中国特色社会主义建设的基本特征和根本追求,引领着中国特色社会主义建设铿锵前行。","options":{"A":"社会主义核心价值观","B":"社会主义核心价值体系","C":"习近平新时代中国特色社会主义思想","D":"中国特色社会主义共同理想"},"answer":"A","multi":false},{"id":133,"chapter":"第四章 践行社会主义核心价值观","type":"单选题","material":"","stem":"坚持和发展中国特色社会主义,实现中华民族伟大复兴的中国梦,凝结着中华民族和中国人民对( )的价值追求。","options":{"A":"富强、民主、文明、和谐","B":"自由、平等、公正、法治","C":"爱岗、敬业、公平、正义","D":"爱国、敬业、诚信、友善"},"answer":"A","multi":false},{"id":134,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"社会主义核心价值观( )。","options":{"A":"体现着中国特色社会主义的价值取向","B":"反映着我国社会主义基本制度的本质要求","C":"渗透于经济、政治、文化、社会、生态建设的各个方面","D":"是我国社会主义制度的内在精神之魂"},"answer":"BCD","multi":true},{"id":135,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"社会主义核心价值观和社会主义核心价值体系,两者是( )的","options":{"A":"互为依存","B":"继承与发展","C":"紧密联系","D":"相辅相成"},"answer":"ACD","multi":true},{"id":136,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"社会主义核心价值观以其( )而居于人类社会的价值制高点,具有强大的道义力量。","options":{"A":"先进性","B":"人民性","C":".民主性","D":"真实性"},"answer":"ABD","multi":true},{"id":137,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"爱国、敬业、诚信、友善,这一价值追求回答了我们要培育什么样的公民的重大问题,涵盖了( )等各个方面,是每一个公民都应当遵守的道德规范。","options":{"A":"社会公德","B":"职业道德","C":"家庭美德","D":"个人品德"},"answer":"ABCD","multi":true},{"id":138,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"社会主义核心价值观把涉及国家、社会、公民的价值要求融为体,是对我们要( )等重大问题的深刻解答。","options":{"A":"建设什么样的社会","B":"建设什么样的国家","C":"培育什么样的公民","D":"建设什么样的政府"},"answer":"ABCD","multi":true},{"id":139,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"社会主义核心价值观生成于中国特色社会主义建设实践,( )。","options":{"A":"是当代中国发展的必然结果","B":"同当今中国最鲜明的时代主题相适应","C":"是当代中国精神的集中体现","D":"是中国特色社会主义本质规定的价值表达"},"answer":"BCD","multi":true},{"id":140,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"坚定的核心价值观自信,是中国特色社会主义( )的价值内核。","options":{"A":"道路自信","B":".理论自信","C":"制度自信","D":"文化自信"},"answer":"ABCD","multi":true},{"id":141,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"核心价值观是一定社会形态社会性质的集中体现,在一个社会的思想观念体系中处于主导地位,体现着()。","options":{"A":"社会制度","B":"社会运行的基本原则","C":"社会运行的道德底线","D":"社会发展的基本方向"},"answer":"ABD","multi":true},{"id":142,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"社会主义核心价值体系主要包括马克思主义指导思想、( )。","options":{"A":"以爱国主义为核心的民族精神","B":"以改革创新为核心的时代精神","C":"社会主义荣辱观","D":"中国特色社会主义共同理想、"},"answer":"ABCD","multi":true},{"id":143,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"社会主义核心价值观是社会主义核心价值体系的精神内核,它体现了社会主义核心价值体系的( )。","options":{"A":"基本特征","B":"本质属性","C":"根本性质","D":"基本要求"},"answer":"ACD","multi":true},{"id":144,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"社会主义核心价值观( )为我们坚定核心价值观自信提供了充分的理由。","options":{"A":"强势的前进动力","B":"丰厚的历史底蕴","C":"坚实的现实基础","D":"强大的道义力量"},"answer":"BCD","multi":true},{"id":145,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"中国特色社会主义建设的成功经验,是对社会主义核心价值观( )的检验。","options":{"A":"完整性","B":"正确性","C":"确定性","D":"可信性"},"answer":"BD","multi":true},{"id":146,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"社会主义制度( ),是人类社会迄今为止最先进的社会制度。","options":{"A":"大力发展社会主义市场经济","B":"建立在生产资料公有制的基础之上","C":"消灭了剥削制度","D":"劳动人民成为国家的真正主人"},"answer":"BCD","multi":true},{"id":147,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"马克思主义最根本的政治立场,就是( )","options":{"A":"始终站在广大劳动人民的立场上","B":"以广大劳动人民的解放为旨归","C":"竭尽全力为人民求福利、谋利益","D":"力争人民当家作主"},"answer":"ABCD","multi":true},{"id":148,"chapter":"第四章 践行社会主义核心价值观","type":"多选题","material":"","stem":"在全社会培育和弘扬社会主义核心价值观,需要大学生始终走在时代前列,成为社会主义核心价值观的( )。","options":{"A":"模范践行者","B":"坚定信仰者","C":"积极传播者","D":"终身学习者"},"answer":"ABCD","multi":true},{"id":149,"chapter":"第五章","type":"单选题","material":"","stem":"道德对人们行为的调节规范,不是靠( )","options":{"A":"社会舆论来维系","B":"传统习惯来维系","C":"内心信念来维系","D":"国家强制力量来维系"},"answer":"D","multi":false},{"id":150,"chapter":"第五章","type":"单选题","material":"","stem":"道德产生的主观条件是( )","options":{"A":"劳动","B":".社会关系的形成","C":"人的自我意识","D":".的社会分工不同"},"answer":"C","multi":false},{"id":151,"chapter":"第五章","type":"单选题","material":"","stem":"在我国社会主义道德的原则是( )","options":{"A":"集体主义","B":"享乐主义","C":"等价交换","D":"公平竞争无"},"answer":"A","multi":false},{"id":152,"chapter":"第五章","type":"单选题","material":"","stem":"即使在无人知晓、无人监督时,也坚守自己的道德信念,自觉按道德要求办事,不做任何不道德的事。这种道德修养方法是( )","options":{"A":"养性","B":"内省","C":"慎独","D":"顿悟"},"answer":"C","multi":false},{"id":153,"chapter":"第五章","type":"单选题","material":"","stem":"“夙夜在公”反应了中华民族传统美德中的( )","options":{"A":"崇尚志向,重视节操的精神境界","B":"勤劳勇敢,酷爱自由的民族精神","C":"乐群贵和,孝慈友恭的传统美德","D":"重视整体利益,强调奉献精神"},"answer":"D","multi":false},{"id":154,"chapter":"第五章","type":"单选题","material":"","stem":"人们在社会交往和公共生活中应该遵守的行为准则,是维护公共利益、公共秩序、社会和谐稳定的起码的道德要求是( )","options":{"A":".职业道德","B":"家庭美德","C":"社会公德","D":"公共秩序"},"answer":"C","multi":false},{"id":155,"chapter":"第五章","type":"单选题","material":"","stem":"某公司职工在三亚旅游时,主动把吃剩的瓜子壳、果皮等收拾干净,放在垃圾箱里。他们这种行为是( )二. 多选题(共10题,30分)","options":{"A":"可有可无的","B":"职业要求的","C":"多余的,因为有专人打扫","D":"应该的,是爱护环境卫生、自觉遵守社会公德的表现"},"answer":"D","multi":false},{"id":156,"chapter":"第五章","type":"单选题","material":"","stem":"从业人员,无论从事什么职业,都应该干一行爱一行,爱一行钻一行,精益求精,尽职尽责。这是职业道德中( )","options":{"A":"爱岗敬业的要求","B":"办事公道的要求","C":"服务群众的要求","D":".诚实守信的要求"},"answer":"A","multi":false},{"id":157,"chapter":"第五章","type":"多选题","material":"","stem":"下列哪些是道德的功能( )","options":{"A":"认识功能","B":"调节功能","C":"导向功能","D":"激励功能"},"answer":"ABCD","multi":true},{"id":158,"chapter":"第五章","type":"多选题","material":"","stem":"下列选项体现中华传统美德基本精神推崇“仁爱”原则,注重以和为贵的有( )","options":{"A":"“己欲立而立人,己欲达而大人”","B":".“亲亲而仁民,仁民而爱物”","C":"“国而忘家,公而忘私”","D":"“先天下之忧而忧,后天下之乐而乐”"},"answer":"AB","multi":true},{"id":159,"chapter":"第五章","type":"多选题","material":"","stem":"中国革命道德的主要内容( )","options":{"A":"为实现社会主义和共产主义理想而奋斗","B":"全心全意为人民服务","C":"始终把革命利益放在首位","D":".树立社会新风,建立新型人际关系"},"answer":"ABCD","multi":true},{"id":160,"chapter":"第五章","type":"多选题","material":"","stem":"我国家庭美德的主要内容有尊老爱幼和( )","options":{"A":"男女平等","B":"勤俭持家","C":"爱岗敬业","D":"邻里团结"},"answer":"ABD","multi":true},{"id":161,"chapter":"第五章","type":"多选题","material":"","stem":"网络生活中的道德要求包括( )","options":{"A":"正确使用网络工具","B":"健康进行网络交往","C":"自觉避免沉迷网络","D":"养成网络自律精神"},"answer":"ABCD","multi":true},{"id":162,"chapter":"第五章","type":"多选题","material":"","stem":"对大学生来说,树立正确的择业观,应该从以下几个方面努力:( )","options":{"A":"树立崇高的职业理想","B":"服从社会发展的需要","C":"看那份工作社会地位、赚钱多","D":"做好充分的择业准备讲解"},"answer":"ABD","multi":true},{"id":163,"chapter":"第五章","type":"多选题","material":"","stem":"树立正确的恋爱观,应当处理好几种关系:( )","options":{"A":"恋爱与学习的关系","B":"恋爱与关爱他人和社会的关系","C":"恋爱与关系父母的关系","D":"恋爱与关心集体的关系"},"answer":"ABD","multi":true},{"id":164,"chapter":"第五章","type":"多选题","material":"","stem":"恩格斯说:“人们自觉地或不自觉地,归根到底总是从他们阶级地位所依据的实际关系中⸺从他们进行生产和交换的经济关系中,获得自己的伦理观念。”这段话反映了( )。","options":{"A":"有什么样的社会经济关系,相应地就有什么样的道德。","B":"一切道德上的兴衰起伏、进退消长,从根本上说是源于社会经济关系的变革。","C":"道德作为一种社会意识,不可避免地具有阶级性,同时也有一定的普遍性。","D":"作为社会意识的道德一经产生,便有相对独立性。"},"answer":"ABCD","multi":true},{"id":165,"chapter":"第五章","type":"多选题","material":"","stem":"中国革命道德具有丰富而独特的内涵,具有丰富的内容。包括( )。","options":{"A":"革命道德的原则、要求","B":"革命理想","C":"革命精神","D":"革命道德的态度、修养、风尚"},"answer":"ABCD","multi":true},{"id":166,"chapter":"第五章","type":"多选题","material":"","stem":"中国革命道德的当代价值就在于( )。","options":{"A":"有利于加强和巩固社会主义和共产主义的理想信念","B":"有利于培育和践行社会主义核心价值观。","C":"有利于引导人们树立正确的道德观。","D":"有利于培育良好的社会道德风尚。"},"answer":"ABCD","multi":true}];
+
+const TYPES = ["单选题", "多选题"];
+const TYPE_BADGE = {"单选题": "", "多选题": "#b08434"};
+const MOCK_SIZE = 100;
+const MOCK_QUOTA = {"单选题": 68, "多选题": 32};
+const CHAPTERS = [...new Set(QUESTIONS.map(q=>q.chapter))];
+const LS_HISTORY = 'ideology_quiz_history_v1';
+const LS_WRONG = 'ideology_quiz_wrong_v1';
+const LS_PROGRESS = 'ideology_quiz_progress_v1';
+
+let state = {
+  view:'home',
+  mode:null,        // 'chapter' | 'mock'
+  title:'',
+  list:[],          // question objects
+  answers:{},       // id -> "AB"
+  current:0,
+  result:null,
+  filter:'all',
+  lastConfig:null
+};
+
+const $ = id => document.getElementById(id);
+
+function shuffle(a){
+  const arr = a.slice();
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function normAns(s){
+  return [...new Set((s||'').split(''))].filter(c=>c>='A'&&c<='Z').sort().join('');
+}
+function goChapters(){ showView('chapters'); }
+function showView(v){
+  state.view = v;
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  $('view-'+v).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+  if(v==='home') renderHome();
+  if(v==='chapters') renderChapters();
+  if(v==='wrong') renderWrong();
+}
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._timer); t._timer = setTimeout(()=>t.classList.remove('show'),2200);
+}
+function openModal(title,text,onOk,okText){
+  $('modalTitle').textContent = title;
+  $('modalText').innerHTML = text;
+  $('modalOk').textContent = okText || '确定';
+  $('modalOk').onclick = ()=>{ closeModal(); onOk(); };
+  $('modal').classList.add('show');
+}
+function closeModal(){ $('modal').classList.remove('show'); }
+$('modal').addEventListener('click', e=>{ if(e.target===$('modal')) closeModal(); });
+
+function getHistory(){
+  try{ return JSON.parse(localStorage.getItem(LS_HISTORY)||'[]'); }catch(e){ return []; }
+}
+function saveHistory(h){
+  try{ localStorage.setItem(LS_HISTORY, JSON.stringify(h.slice(0,40))); }catch(e){}
+}
+function saveProgress(){
+  try{
+    localStorage.setItem(LS_PROGRESS, JSON.stringify({
+      mode:state.mode,title:state.title,ids:state.list.map(q=>q.id),
+      answers:state.answers,current:state.current,lastConfig:state.lastConfig
+    }));
+  }catch(e){}
+}
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(LS_PROGRESS)||'null'); }catch(e){ return null; }
+}
+function clearProgress(){ try{ localStorage.removeItem(LS_PROGRESS); }catch(e){} }
+
+function renderHome(){
+  $('hTotal').textContent = QUESTIONS.length;
+  $('hChapters').textContent = CHAPTERS.length;
+  $('hTypes').textContent = TYPES.length;
+  $('totalPill').textContent = QUESTIONS.length + ' 道题 · ' + CHAPTERS.length + ' 章 · ' + TYPES.length + ' 题型';
+  $('hRuns').textContent = getHistory().length;
+  $('hWrong').textContent = wrongCount();
+  $('navWrong').textContent = wrongCount();
+  const h = getHistory();
+  const panel = $('historyPanel');
+  if(!h.length){
+    panel.innerHTML = '<div class="empty">还没有刷题记录，选一个模式开始吧。</div>';
+    return;
+  }
+  panel.innerHTML = '<div class="history-list">' + h.slice(0,8).map(r =>
+    `<div class="history-row">
+      <span class="h-title">${esc(r.title)}</span>
+      <span class="h-meta">${r.correct}/${r.total} 题 · ${r.date}</span>
+      <span class="h-score">${r.score} 分</span>
+    </div>`).join('') + '</div>';
+}
+
+function renderChapters(){
+  const byChapter = {};
+  QUESTIONS.forEach(q=>{
+    byChapter[q.chapter] = byChapter[q.chapter] || {};
+    byChapter[q.chapter][q.type] = (byChapter[q.chapter][q.type]||0)+1;
+  });
+  const chapters = Object.keys(byChapter).sort((a,b)=>{
+    return 0; // 按题库出现顺序
+  });
+  let html = `<button class="chapter-card all" onclick="startChapter('全部章')">
+      <div class="ch-head"><h4>全部章 · 一次刷完</h4><span class="ch-count">${QUESTIONS.length} 题</span></div>
+      <div style="font-size:13px;opacity:.85;margin-top:6px">按顺序练习题库全部题目，适合系统复习</div>
+      <div class="ch-types">${TYPES.map(t=>`<span class="mini-tag">${t} ${QUESTIONS.filter(q=>q.type===t).length}</span>`).join('')}</div>
+    </button>`;
+  chapters.forEach(c=>{
+    const counts = byChapter[c];
+    const total = Object.values(counts).reduce((a,b)=>a+b,0);
+    html += `<button class="chapter-card" onclick="startChapter('${c}')">
+      <div class="ch-head"><h4>${c}</h4><span class="ch-count">${total} 题</span></div>
+      <div class="ch-types">${TYPES.filter(t=>counts[t]).map(t=>`<span class="mini-tag">${t} ${counts[t]}</span>`).join('')}</div>
+    </button>`;
+  });
+  $('chapterGrid').innerHTML = html;
+}
+
+function startChapter(chapter){
+  const list = QUESTIONS.filter(q=>chapter==='全部章' || q.chapter===chapter);
+  beginExam('chapter', chapter + ' · 按章刷题', list, {chapter});
+}
+function startMock(){
+  const picked = [], used = new Set();
+  TYPES.forEach(t=>{
+    const pool = shuffle(QUESTIONS.filter(q=>q.type===t && !used.has(q.id)));
+    const take = Math.min(MOCK_QUOTA[t]||0, pool.length);
+    pool.slice(0,take).forEach(q=>{ picked.push(q); used.add(q.id); });
+  });
+  // 若按配额不足目标题数，用剩余题补齐，尽量凑满
+  if(picked.length < MOCK_SIZE){
+    const rest = shuffle(QUESTIONS.filter(q=>!used.has(q.id)));
+    rest.slice(0, MOCK_SIZE - picked.length).forEach(q=>{ picked.push(q); used.add(q.id); });
+  }
+  beginExam('mock', '随机模拟卷 · ' + picked.length + ' 题', shuffle(picked), {});
+}
+function beginExam(mode,title,list,config){
+  state.mode = mode;
+  state.title = title;
+  state.list = list;
+  state.answers = {};
+  state.current = 0;
+  state.result = null;
+  state.lastConfig = config;
+  $('examTitle').textContent = title;
+  $('examTotal').textContent = list.length;
+  saveProgress();
+  showView('exam');
+  renderQuestion();
+  renderSheet();
+}
+function resumeProgress(){
+  const p = loadProgress();
+  if(!p || !p.ids || !p.ids.length) return false;
+  const map = new Map(QUESTIONS.map(q=>[q.id,q]));
+  const list = p.ids.map(id=>map.get(id)).filter(Boolean);
+  if(list.length !== p.ids.length) return false;
+  state.mode = p.mode; state.title = p.title; state.list = list;
+  state.answers = p.answers||{}; state.current = p.current||0;
+  state.lastConfig = p.lastConfig||{}; state.result = null;
+  $('examTitle').textContent = state.title;
+  $('examTotal').textContent = list.length;
+  showView('exam'); renderQuestion(); renderSheet();
+  return true;
+}
+
+function answeredCount(){ return Object.keys(state.answers).filter(k=>state.answers[k]).length; }
+function updateProgress(){
+  const n = answeredCount(), total = state.list.length;
+  $('answeredCount').textContent = n;
+  $('progressFill').style.width = (total? (n/total*100):0) + '%';
+}
+
+function renderQuestion(){
+  const q = state.list[state.current];
+  const picked = normAns(state.answers[q.id]||'');
+  let html = `<div class="q-top">
+      <div class="q-badges">
+        <span class="type-badge ${TYPE_BADGE[q.type]||''}">${q.type}${q.multi?'（多选）':''}</span>
+        <span class="ch-badge">${esc(q.chapter)}</span>
+      </div>
+      <div class="q-index">第 <b>${state.current+1}</b> / ${state.list.length} 题</div>
+    </div>`;
+  if(q.material){
+    html += `<div class="material">
+      <div class="material-label">题干材料</div>
+      <div class="material-text clamp" id="matText">${esc(q.material)}</div>
+      ${q.material.length>110?'<button class="material-toggle" id="matToggle" onclick="toggleMaterial()">展开全文</button>':''}
+    </div>`;
+  }
+  html += `<div class="q-stem">${esc(q.stem)}</div>`;
+  if(q.multi) html += '<div class="q-hint">◇ 本题为多选题，可选择多个答案</div>';
+  html += '<div class="options">';
+  Object.keys(q.options).sort().forEach(k=>{
+    const sel = picked.includes(k);
+    html += `<div class="opt ${q.multi?'multi':''} ${sel?'selected':''}" data-key="${k}" onclick="pick('${k}')">
+      <span class="opt-key">${k}</span>
+      <span class="opt-text">${esc(q.options[k])}</span>
+    </div>`;
+  });
+  html += '</div>';
+  html += `<div class="q-nav">
+    <div class="left"><button class="btn btn-ghost btn-sm" ${state.current===0?'disabled':''} onclick="goto(${state.current-1})">← 上一题</button></div>
+    <div class="right">
+      <button class="btn btn-ghost btn-sm" onclick="clearCurrent()">清除本题</button>
+      <button class="btn btn-ghost btn-sm" ${state.current===state.list.length-1?'disabled':''} onclick="goto(${state.current+1})">下一题 →</button>
+    </div>
+  </div>`;
+  $('questionCard').innerHTML = html;
+  updateProgress();
+}
+function toggleMaterial(){
+  const el = $('matText'), btn = $('matToggle');
+  if(!el||!btn) return;
+  const clamped = el.classList.toggle('clamp');
+  btn.textContent = clamped ? '展开全文' : '收起';
+}
+function pick(key){
+  const q = state.list[state.current];
+  let cur = normAns(state.answers[q.id]||'');
+  if(q.multi){
+    cur = cur.includes(key) ? cur.replace(key,'') : normAns(cur+key);
+  }else{
+    cur = (cur===key) ? '' : key;
+  }
+  state.answers[q.id] = cur;
+  saveProgress();
+  renderQuestion();
+  renderSheet();
+}
+function clearCurrent(){
+  const q = state.list[state.current];
+  delete state.answers[q.id];
+  saveProgress(); renderQuestion(); renderSheet();
+}
+function goto(i){
+  if(i<0||i>=state.list.length) return;
+  state.current = i; saveProgress();
+  renderQuestion(); renderSheet();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderSheet(){
+  const groups = {};
+  state.list.forEach((q,i)=>{
+    groups[q.type] = groups[q.type] || [];
+    groups[q.type].push({i,q});
+  });
+  let html = '';
+  TYPES.forEach(t=>{
+    if(!groups[t]) return;
+    const items = groups[t];
+    html += `<div class="sheet-group"><div class="sheet-group-title"><span>${t}</span><span>${items.filter(x=>state.answers[x.q.id]).length}/${items.length}</span></div><div class="sheet-grid">`;
+    items.forEach(({i,q})=>{
+      const cls = (state.answers[q.id]?'answered':'') + (i===state.current?' current':'');
+      html += `<button class="sheet-num ${cls}" onclick="goto(${i})">${i+1}</button>`;
+    });
+    html += '</div></div>';
+  });
+  $('sheetGroups').innerHTML = html;
+}
+function confirmSubmit(){
+  const blank = state.list.length - answeredCount();
+  const text = blank>0
+    ? `还有 <b>${blank} 道题未作答</b>，未答将按错题计。交卷后统一批改，确定交卷吗？`
+    : '全部题目已作答，交卷后统一批改，确定交卷吗？';
+  openModal('确认交卷',text,submitExam,'交卷批改');
+}
+function confirmExit(){
+  openModal('退出本次刷题','当前进度会自动保存，下次进入可继续作答。确定退出吗？',()=>{
+    saveProgress(); showView('home');
+  },'退出');
+}
+function submitExam(){
+  let ok=0, wrong=0, blank=0;
+  const details = state.list.map((q,i)=>{
+    const mine = normAns(state.answers[q.id]||'');
+    const isBlank = !mine;
+    const isOk = mine === normAns(q.answer);
+    if(isBlank) blank++; else if(isOk) ok++; else wrong++;
+    return {index:i, q, mine, isBlank, isOk};
+  });
+  const total = details.length;
+  const score = total ? +(ok/total*100).toFixed(1) : 0;
+  state.result = {details,ok,wrong,blank,total,score};
+  const now = new Date();
+  const date = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const hist = getHistory();
+  hist.unshift({title:state.title,total,correct:ok,score,date});
+  saveHistory(hist);
+  const added = collectWrong(details);
+  clearProgress();
+  if(added>0) setTimeout(()=>toast(`本次新增 ${added} 道错题，已收入错题本`), 300);
+  renderResult();
+  showView('result');
+}
+function renderResult(){
+  const r = state.result;
+  $('rScore').textContent = r.score;
+  $('rVerdict').textContent = r.score>=90?'优秀，稳了！':r.score>=75?'不错，再巩固下错题':r.score>=60?'及格线附近，重点补错题':'继续加油，多刷几遍';
+  $('rSummary').textContent = `${state.title} · 共 ${r.total} 题 · 限时：无`;
+  $('rOk').textContent = r.ok; $('rWrong').textContent = r.wrong; $('rBlank').textContent = r.blank;
+  let ts = '';
+  TYPES.forEach(t=>{
+    const arr = r.details.filter(d=>d.q.type===t);
+    if(!arr.length) return;
+    const c = arr.filter(d=>d.isOk).length;
+    const pct = Math.round(c/arr.length*100);
+    ts += `<div class="ts-row"><span>${t}</span>
+      <div class="ts-bar"><i style="width:${pct}%"></i></div>
+      <span class="ts-val">${c}/${arr.length} · ${pct}%</span></div>`;
+  });
+  $('typeStats').innerHTML = ts;
+  $('retryBtn').textContent = state.mode==='mock' ? '再刷一套新卷' : '再刷一次本范围';
+  state.filter = 'all';
+  document.querySelectorAll('.filter-tab').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));
+  renderReview();
+}
+function setFilter(f){
+  state.filter = f;
+  document.querySelectorAll('.filter-tab').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));
+  renderReview();
+}
+function renderReview(){
+  const r = state.result;
+  const list = r.details.filter(d=> state.filter==='all' || (state.filter==='wrong'&&!d.isBlank&&!d.isOk) || (state.filter==='blank'&&d.isBlank));
+  if(!list.length){ $('reviewList').innerHTML = '<div class="empty panel">该筛选下没有题目。</div>'; return; }
+  $('reviewList').innerHTML = list.map(d=>{
+    const q = d.q;
+    const flag = d.isOk?'ok':(d.isBlank?'blank':'wrong');
+    const flagText = d.isOk?'答对':(d.isBlank?'未答':'答错');
+    const fmt = s => s ? s.split('').join(' ') : '—';
+    let html = `<div class="panel review-item">
+      <div class="review-item-head">
+        <span class="r-num">第 ${d.index+1} 题</span>
+        <span class="type-badge ${TYPE_BADGE[q.type]||''}">${q.type}</span>
+        <span class="ch-badge">${esc(q.chapter)}</span>
+        <span class="r-flag ${flag}">${flagText}</span>
+        <span class="r-ans">
+          <span>你的答案：<b class="${d.isOk?'mine-ok':'mine-bad'}">${fmt(d.mine)}</b></span>
+          <span>正确答案：<b class="correct">${fmt(q.answer)}</b></span>
+        </span>
+      </div>`;
+    if(q.material) html += `<div class="material" style="margin-bottom:12px"><div class="material-label">题干材料</div>${esc(q.material)}</div>`;
+    html += `<div class="q-stem" style="margin-bottom:10px">${esc(q.stem)}</div><div class="review-opts">`;
+    Object.keys(q.options).sort().forEach(k=>{
+      const isCorrect = q.answer.includes(k);
+      const pickedWrong = d.mine.includes(k) && !isCorrect;
+      html += `<div class="r-opt ${isCorrect?'is-correct':''} ${pickedWrong?'is-picked-wrong':''}">
+        <span class="k">${k}.</span><span>${esc(q.options[k])}</span></div>`;
+    });
+    html += '</div></div>';
+    return html;
+  }).join('');
+}
+function retry(){
+  if(state.mode==='mock') startMock();
+  else startChapter(state.lastConfig.chapter || '全部章');
+}
+
+// 键盘左右切题
+document.addEventListener('keydown', e=>{
+  if(state.view!=='exam' || $('modal').classList.contains('show')) return;
+  if(e.key==='ArrowLeft') goto(state.current-1);
+  if(e.key==='ArrowRight') goto(state.current+1);
+});
+
+
+// ===== 错题本 =====
+function getWrong(){
+  try{ return JSON.parse(localStorage.getItem(LS_WRONG)||'{}'); }catch(e){ return {}; }
+}
+function saveWrong(w){ try{ localStorage.setItem(LS_WRONG, JSON.stringify(w)); }catch(e){} }
+function wrongCount(){ return Object.keys(getWrong()).length; }
+function goWrong(){ showView('wrong'); }
+function collectWrong(details){
+  const w = getWrong();
+  let added = 0;
+  details.forEach(d=>{
+    if(d.isOk){ delete w[d.q.id]; }
+    else{
+      if(!w[d.q.id]) added++;
+      const prev = w[d.q.id] || {count:0};
+      w[d.q.id] = {count: prev.count + 1, lastMine: d.mine, ts: Date.now()};
+    }
+  });
+  saveWrong(w);
+  return added;
+}
+function renderWrong(){
+  const w = getWrong();
+  const qmap = new Map(QUESTIONS.map(q=>[q.id,q]));
+  let items = Object.keys(w).map(id=>({q:qmap.get(Number(id)), info:w[id]})).filter(x=>x.q);
+  $('wrongTotalLabel').textContent = `（共 ${items.length} 题）`;
+  $('hWrong').textContent = items.length;
+
+  // 筛选下拉
+  const chSel = $('wrongChapterFilter'), tySel = $('wrongTypeFilter');
+  const curCh = chSel.value || '', curTy = tySel.value || '';
+  const chs = [...new Set(items.map(x=>x.q.chapter))];
+  chSel.innerHTML = '<option value="">全部章</option>' + chs.map(c=>`<option value="${esc(c)}" ${c===curCh?'selected':''}>${esc(c)}</option>`).join('');
+  tySel.innerHTML = '<option value="">全部题型</option>' + TYPES.map(t=>`<option value="${t}" ${t===curTy?'selected':''}>${t}</option>`).join('');
+  if(curCh) items = items.filter(x=>x.q.chapter===curCh);
+  if(curTy) items = items.filter(x=>x.q.type===curTy);
+
+  if(!items.length){
+    $('wrongList').innerHTML = '<div class="empty panel">' + (Object.keys(w).length ? '该筛选下没有错题。' : '错题本还是空的，交卷后答错或未答的题目会自动收进来。') + '</div>';
+    return;
+  }
+  items.sort((a,b)=>(b.info.ts||0)-(a.info.ts||0));
+  const fmt = s => s ? s.split('').join(' ') : '未作答';
+  $('wrongList').innerHTML = items.map(({q,info})=>{
+    let html = `<div class="panel wrong-item">
+      <div class="wrong-item-head">
+        <span class="type-badge ${TYPE_BADGE[q.type]||''}">${q.type}${q.multi?'（多选）':''}</span>
+        <span class="ch-badge">${esc(q.chapter)}</span>
+        <span class="w-times">错 ${info.count||1} 次</span>
+        <button class="w-del" onclick="removeWrong(${q.id})">移除</button>
+      </div>`;
+    if(q.material) html += `<div class="material" style="margin-bottom:12px"><div class="material-label">题干材料</div>${esc(q.material)}</div>`;
+    html += `<div class="q-stem" style="margin-bottom:8px">${esc(q.stem)}</div><div class="review-opts">`;
+    Object.keys(q.options).sort().forEach(k=>{
+      const isCorrect = q.answer.includes(k);
+      const pickedWrong = (info.lastMine||'').includes(k) && !isCorrect;
+      html += `<div class="r-opt ${isCorrect?'is-correct':''} ${pickedWrong?'is-picked-wrong':''}">
+        <span class="k">${k}.</span><span>${esc(q.options[k])}</span></div>`;
+    });
+    html += `</div>
+      <div class="wrong-ans-line">
+        <span>正确答案：<b class="correct">${fmt(q.answer)}</b></span>
+        <span>上次作答：<b class="${info.lastMine?'mine-bad':'mine-none'}">${fmt(info.lastMine)}</b></span>
+      </div></div>`;
+    return html;
+  }).join('');
+}
+function removeWrong(id){
+  const w = getWrong(); delete w[id]; saveWrong(w);
+  renderWrong(); toast('已移出错题本');
+}
+function confirmClearWrong(){
+  const n = wrongCount();
+  if(!n){ toast('错题本已经是空的'); return; }
+  openModal('清空错题本', `确定要清空全部 <b>${n} 道错题</b>吗？此操作不可恢复。`, ()=>{
+    saveWrong({}); renderWrong(); toast('错题本已清空');
+  },'清空');
+}
+function exportWrongPDF(){
+  const w = getWrong();
+  const qmap = new Map(QUESTIONS.map(q=>[q.id,q]));
+  let items = Object.keys(w).map(id=>({q:qmap.get(Number(id)), info:w[id]})).filter(x=>x.q);
+  if(!items.length){ toast('错题本为空，暂无可导出的内容'); return; }
+  const chSel = $('wrongChapterFilter'), tySel = $('wrongTypeFilter');
+  const curCh = chSel.value || '', curTy = tySel.value || '';
+  if(curCh) items = items.filter(x=>x.q.chapter===curCh);
+  if(curTy) items = items.filter(x=>x.q.type===curTy);
+  if(!items.length){ toast('当前筛选下没有错题'); return; }
+  items.sort((a,b)=>(b.info.ts||0)-(a.info.ts||0));
+  const now = new Date();
+  const date = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  const fmt = s => s ? s.split('').join(' ') : '未作答';
+  let h = `<div class="p-head"><div class="p-title">错题本 · ${document.title.replace(' · 刷题训练','')}</div>
+    <div class="p-meta">共 ${items.length} 题 · 导出日期 ${date} · 正确答案以绿色标出</div></div>`;
+  items.forEach(({q,info},i)=>{
+    h += `<div class="p-item"><div class="p-qhead">第 ${i+1} 题 · ${q.type}${q.multi?'（多选）':''} · ${esc(q.chapter)} · 错 ${info.count||1} 次</div>`;
+    if(q.material) h += `<div class="p-material">${esc(q.material)}</div>`;
+    h += `<div class="p-stem">${i+1}. ${esc(q.stem)}</div>`;
+    Object.keys(q.options).sort().forEach(k=>{
+      h += `<div class="p-opt ${q.answer.includes(k)?'correct':''}">${k}. ${esc(q.options[k])}</div>`;
+    });
+    h += `<div class="p-ans">正确答案：<span class="ok">${fmt(q.answer)}</span>　｜　上次作答：<span class="${info.lastMine?'bad':''}">${fmt(info.lastMine)}</span></div>`;
+    h += `</div>`;
+  });
+  $('printArea').innerHTML = h;
+  document.body.classList.add('printing');
+  setTimeout(()=>{ if(typeof window.print==='function') window.print(); }, 50);
+}
+window.addEventListener('afterprint', ()=>{ document.body.classList.remove('printing'); });
+
+// 启动
+if(!resumeProgress()) renderHome();
+$("navWrong").textContent = wrongCount();
+</script>
+</body>
+</html>
